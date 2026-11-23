@@ -1,5 +1,8 @@
 # Nhật ký thay đổi
 
+## 1.0.1 – 23/11/2026
+- Đổi biểu tượng mục Gỡ rối để hiển thị được trên máy Windows đời cũ.
+
 ## 1.0.0 – 23/11/2026
 - Phát hành lần đầu: 11 chặng từ khởi động cảm hứng đến nhận chứng nhận.
 - Công cụ chấm điểm tên tài khoản và gợi ý tên chuyên nghiệp từ họ tên.

@@ -1,6 +1,6 @@
 # Bàn giao kỹ thuật và kinh nghiệm – Học làm ứng dụng cùng Claude & GitHub
 
-Cập nhật: 23/11/2026 · Phiên bản 1.0.0 · Chủ dự án: Nguyễn Đức Dũng (nddzungx@gmail.com)
+Cập nhật: 23/11/2026 · Phiên bản 1.0.1 · Chủ dự án: Nguyễn Đức Dũng (nddzungx@gmail.com)
 
 Tài liệu này để chủ dự án, hoặc Claude ở một cuộc trò chuyện mới, phát triển tiếp mà không phải hỏi lại từ đầu. Khi nhờ Claude, chỉ cần gửi link repo và câu: "Hãy đọc docs/BAN-GIAO.md rồi làm tiếp…".
 

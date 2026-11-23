@@ -156,7 +156,7 @@ canvas{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line
 <nav class="bot"><div class="in">
   <a href="#trang-chu" data-nav="trang-chu"><span>🏠</span>Lộ trình</a>
   <a href="#cong-cu" data-nav="cong-cu"><span>🧰</span>Công cụ</a>
-  <a href="#go-roi" data-nav="go-roi"><span>🛟</span>Gỡ rối</a>
+  <a href="#go-roi" data-nav="go-roi"><span>🔧</span>Gỡ rối</a>
   <a href="#gioi-thieu" data-nav="gioi-thieu"><span>ℹ️</span>Giới thiệu</a>
 </div></nav>
 <div class="toast" id="toast"></div>
@@ -167,7 +167,7 @@ canvas{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line
    ========================================================= */
 const APP = {
   name: 'Học làm ứng dụng cùng Claude & GitHub',
-  version: '1.0.0',
+  version: '1.0.1',
   date: '23/11/2026',
   author: 'Nguyễn Đức Dũng',
   email: 'nddzungx@gmail.com',
@@ -177,6 +177,7 @@ const APP = {
   paypal: 'ndd.phateco@gmail.com'
 };
 const CHANGELOG = [
+  { v: '1.0.1', d: '23/11/2026', items: ['Đổi biểu tượng mục Gỡ rối để hiển thị được trên máy Windows đời cũ.'] },
   { v: '1.0.0', d: '23/11/2026', items: [
     'Phát hành lần đầu: 11 chặng từ khởi động cảm hứng đến nhận chứng nhận.',
     'Công cụ chấm điểm tên tài khoản và gợi ý tên chuyên nghiệp.',
@@ -654,7 +655,7 @@ quiz: [
  { q: 'Link GitHub Pages của một kho có dạng nào?', o: ['https://github.com/ten-kho', 'https://ten-dang-nhap.github.io/ten-kho/', 'https://pages.com/ten-dang-nhap'], a: 1, w: 'Tên đăng nhập + .github.io + / tên kho. Đó là lý do tên tài khoản quan trọng!' }
 ]},
 /* ---------------- 9 ---------------- */
-{ ic: '🛟', t: 'Xử lý vướng mắc', time: 'Khi cần', goal: 'Biết tìm cách sửa khi gặp lỗi thường gặp.',
+{ ic: '🔧', t: 'Xử lý vướng mắc', time: 'Khi cần', goal: 'Biết tìm cách sửa khi gặp lỗi thường gặp.',
 body: () => `
 <p>Gặp lỗi là <b>bình thường</b> – người làm phần mềm lâu năm cũng gặp hằng ngày. Kỹ năng thật sự là <b>bình tĩnh tìm nguyên nhân</b>. Dưới đây là những vướng mắc hay gặp nhất, có ô tìm kiếm ở trang <a href="#go-roi">Gỡ rối</a>.</p>
 <h3>Quy trình 3 bước khi gặp lỗi lạ</h3>
@@ -746,7 +747,7 @@ function homeView() {
 ${S.idea ? `<div class="card"><span class="pill amber">Ý tưởng của bạn</span><h3 style="margin:.4em 0 0">💡 ${esc(S.idea)}</h3>${S.who ? `<div class="small muted">Dành cho: ${esc(S.who)}</div>` : ''}</div>` : ''}
 <h2>🗺️ Lộ trình 11 chặng</h2>
 <div class="map">${CH.map((c, i) => `<a class="stage ${S.done[i] ? 'done' : ''} ${i === nx && !all ? 'next' : ''}" href="#chang-${i}"><div class="num">${c.ic}</div><div><b>Chặng ${i}. ${c.t}</b><div class="meta">⏱ ${c.time} · ${c.goal}</div></div><div class="st">${S.done[i] ? '✅' : i === nx ? '👉' : ''}</div></a>`).join('')}</div>
-<div class="card" style="margin-top:14px"><h3>🧰 Công cụ đi kèm</h3><div class="row"><a class="btn sm ghost" href="#cong-cu-ten">🏷️ Chấm điểm tên tài khoản</a><a class="btn sm ghost" href="#cong-cu-lenh">✍️ Soạn câu lệnh cho Claude</a><a class="btn sm ghost" href="#go-roi">🛟 Gỡ rối</a></div></div>
+<div class="card" style="margin-top:14px"><h3>🧰 Công cụ đi kèm</h3><div class="row"><a class="btn sm ghost" href="#cong-cu-ten">🏷️ Chấm điểm tên tài khoản</a><a class="btn sm ghost" href="#cong-cu-lenh">✍️ Soạn câu lệnh cho Claude</a><a class="btn sm ghost" href="#go-roi">🔧 Gỡ rối</a></div></div>
 <p class="foot">Phiên bản ${APP.version} · © 2026 ${APP.author}</p>`;
 }
 
@@ -915,7 +916,7 @@ ${feats.length ? feats.map(x => '- ' + x).join('\n') : '- [hãy đề xuất 3�
 }
 
 function fixView() {
-  return `<div class="card"><h1>🛟 Gỡ rối</h1><p class="muted">Gõ triệu chứng để lọc nhanh. Không thấy lỗi của bạn? Dùng quy trình 3 bước ở <a href="#chang-9">Chặng 9</a> và hỏi Claude.</p>${fixList(true)}</div>`;
+  return `<div class="card"><h1>🔧 Gỡ rối</h1><p class="muted">Gõ triệu chứng để lọc nhanh. Không thấy lỗi của bạn? Dùng quy trình 3 bước ở <a href="#chang-9">Chặng 9</a> và hỏi Claude.</p>${fixList(true)}</div>`;
 }
 
 function aboutView() {
@@ -1030,7 +1031,7 @@ const CHEERS = [
   'Bạn đang làm việc như một người làm sản phẩm thực thụ 🔍',
   'Dự án của bạn giờ đã có "trí nhớ" 📒',
   'ỨNG DỤNG CỦA BẠN ĐÃ LÊN MẠNG! 🚀🚀🚀',
-  'Bình tĩnh trước lỗi – kỹ năng của người chuyên nghiệp 🛟',
+  'Bình tĩnh trước lỗi – kỹ năng của người chuyên nghiệp 🔧',
   'CHÚC MỪNG! Bạn đã hoàn thành chương trình 🎓'
 ];
 

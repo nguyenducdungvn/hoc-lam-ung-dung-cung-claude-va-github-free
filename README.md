@@ -32,7 +32,7 @@ Mỗi chặng có danh sách việc cần làm, câu hỏi kiểm tra nhanh; ti�
 - `docs/` – tài liệu bàn giao, hướng dẫn cập nhật, tính năng chờ làm.
 
 ## Phiên bản
-1.0.0 (23/11/2026) – xem [CHANGELOG.md](CHANGELOG.md)
+1.0.1 (23/11/2026) – xem [CHANGELOG.md](CHANGELOG.md)
 
 ## Tác giả
 © 2026 Nguyễn Đức Dũng · nddzungx@gmail.com · Giấy phép MIT.
