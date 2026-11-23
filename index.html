@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Học làm ứng dụng cùng Claude & GitHub – miễn phí</title>
+<meta name="description" content="Chương trình tự học từng bước: tạo tài khoản Claude, GitHub với tên chuyên nghiệp, ra lệnh cho Claude làm ứng dụng, đưa lên GitHub Pages miễn phí, nhận góp ý và chứng nhận.">
+<meta name="theme-color" content="#3b3fd8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Học làm App">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0;--card:#fff;--ink:#1c2233;--muted:#5d6577;--line:#e7e2d7;
+  --brand:#3b3fd8;--brand2:#7a4dff;--brandSoft:#eceefe;
+  --accent:#f5a524;--accentSoft:#fff4dc;--ok:#18946a;--okSoft:#e3f6ee;
+  --warn:#c2410c;--warnSoft:#fff0e6;--bad:#c81e3a;--badSoft:#fde8ec;
+  --r:16px;--shadow:0 1px 2px rgba(20,24,40,.05),0 6px 20px rgba(20,24,40,.06);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#12141c;--card:#1b1e29;--ink:#eceef5;--muted:#a3a9b8;--line:#2c3040;
+  --brandSoft:#252a4d;--accentSoft:#3a2f17;--okSoft:#15342a;--warnSoft:#3a2216;--badSoft:#3d1a22;
+  --shadow:none;--brand:#8b8ffb;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+a{color:var(--brand)}
+h1,h2,h3{line-height:1.3;margin:0 0 .5em}
+h1{font-size:1.65rem;font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.3rem;font-weight:800}
+h3{font-size:1.07rem;font-weight:700}
+p{margin:.4em 0 .8em}
+ul,ol{padding-left:1.25em;margin:.3em 0 .8em}
+li{margin:.25em 0}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--brandSoft);padding:.08em .38em;border-radius:6px;word-break:break-word}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 16px 8px}
+.topin{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.topin img{width:36px;height:36px;border-radius:10px}
+.brandname{font-weight:800;font-size:.98rem;line-height:1.2;flex:1;min-width:0}
+.brandname small{display:block;font-weight:500;color:var(--muted);font-size:.75rem}
+.ring{--p:0;width:42px;height:42px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none;text-decoration:none}
+.ring span{width:34px;height:34px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:.72rem;font-weight:700;color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.hero{background:linear-gradient(135deg,#3b3fd8,#7a4dff);color:#fff;border:0;position:relative;overflow:hidden}
+.hero h1{color:#fff}
+.hero p{color:#e9e8ff}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#ffd16655,transparent 70%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--brand);color:#fff;text-decoration:none;min-height:44px;transition:transform .08s}
+.btn:active{transform:scale(.97)}
+.btn.sm{padding:7px 12px;min-height:36px;font-size:.9rem;border-radius:10px}
+.btn.line{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.ghost{background:var(--brandSoft);color:var(--brand)}
+.btn.amber{background:var(--accent);color:#2b1d00}
+.btn.white{background:#fff;color:#3b3fd8}
+.btn.ok{background:var(--ok)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.block{width:100%}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.tiny{font-size:.8rem}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:700;background:var(--brandSoft);color:var(--brand)}
+.pill.ok{background:var(--okSoft);color:var(--ok)}
+.pill.amber{background:var(--accentSoft);color:#9a5b00}
+@media (prefers-color-scheme:dark){.pill.amber{color:#ffcf70}}
+.map{display:grid;gap:10px}
+.stage{display:flex;gap:12px;align-items:center;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:inherit;box-shadow:var(--shadow)}
+.stage .num{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.35rem;background:var(--brandSoft);flex:none}
+.stage.done .num{background:var(--okSoft)}
+.stage.next{outline:2.5px solid var(--accent)}
+.stage b{display:block;line-height:1.3}
+.stage .meta{font-size:.82rem;color:var(--muted)}
+.stage .st{margin-left:auto;font-size:1.2rem}
+.tip,.warnbox,.okbox,.note{border-radius:12px;padding:12px 14px;margin:10px 0;font-size:.95rem}
+.tip{background:var(--accentSoft);border-left:4px solid var(--accent)}
+.warnbox{background:var(--warnSoft);border-left:4px solid var(--warn)}
+.okbox{background:var(--okSoft);border-left:4px solid var(--ok)}
+.note{background:var(--brandSoft);border-left:4px solid var(--brand)}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding:2px 0 10px 44px;margin:0}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.9rem}
+.k{display:inline-block;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:8px;padding:0 .45em;font-weight:700;font-size:.88em;background:var(--card);white-space:nowrap}
+.k.g{background:#1f883d;color:#fff;border-color:#1a7f37}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);margin:8px 0;cursor:pointer;user-select:none}
+.check input{width:22px;height:22px;accent-color:var(--ok);flex:none;margin-top:1px}
+.check.on{background:var(--okSoft);border-color:transparent}
+.quiz .q{font-weight:700;margin:12px 0 6px}
+.opt{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin:6px 0;cursor:pointer}
+.opt.right{border-color:var(--ok);background:var(--okSoft)}
+.opt.wrong{border-color:var(--bad);background:var(--badSoft)}
+.why{font-size:.9rem;margin:4px 0 8px;padding:8px 12px;border-radius:10px;background:var(--brandSoft)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.app{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.app .ic{font-size:1.8rem}
+.app b{display:block;margin:4px 0}
+label.f{display:block;font-weight:600;font-size:.92rem;margin:10px 0 4px}
+input[type=text],input[type=url],textarea,select{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--brand)}
+textarea{min-height:90px;resize:vertical}
+pre.out{white-space:pre-wrap;word-break:break-word;background:var(--brandSoft);border-radius:12px;padding:14px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:8px 0;max-height:460px;overflow:auto}
+.score{display:flex;align-items:center;gap:14px;margin:12px 0}
+.score .big{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;font-weight:800;color:#fff;flex:none}
+.res{list-style:none;padding:0}
+.res li{padding:8px 12px;border-radius:10px;margin:6px 0;font-size:.93rem}
+.res .bad{background:var(--badSoft)}.res .warn{background:var(--warnSoft)}.res .ok{background:var(--okSoft)}.res .info{background:var(--brandSoft)}
+.sugg{display:grid;gap:6px}
+.sugg div{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;flex-wrap:wrap}
+.sugg code{font-size:.98rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.tw{overflow-x:auto}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--card)}
+details summary{font-weight:700;cursor:pointer}
+details[open] summary{margin-bottom:6px}
+nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+nav.bot .in{display:flex;max-width:860px;width:100%}
+nav.bot a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:.72rem;font-weight:600;padding:4px 2px;border-radius:10px}
+nav.bot a span{display:block;font-size:1.3rem;line-height:1.3}
+nav.bot a.on{color:var(--brand);background:var(--brandSoft)}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#1c2233;color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;opacity:0;transition:.25s;z-index:50;max-width:min(92vw,520px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.chead{display:flex;gap:12px;align-items:flex-start}
+.chead .bigic{font-size:2.3rem;line-height:1}
+.navbtns{display:flex;gap:8px;justify-content:space-between;margin-top:12px}
+.qr{width:min(250px,75%);border-radius:14px;border:1px solid var(--line);background:#fff;padding:6px}
+.c{text-align:center}
+canvas{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.search{position:sticky;top:64px;z-index:5}
+.hide{display:none!important}
+.idea{display:inline-block;margin:4px 4px 0 0;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.88rem;cursor:pointer}
+.idea:hover{border-color:var(--brand)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.vs{grid-template-columns:1fr}h1{font-size:1.42rem}}
+.vs>div{border-radius:12px;padding:12px}
+.vs .bad{background:var(--badSoft)}.vs .good{background:var(--okSoft)}
+.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 0 20px}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <img src="img/logo.svg" alt="">
+  <div class="brandname">Học làm ứng dụng<small>cùng Claude &amp; GitHub – miễn phí</small></div>
+  <a class="ring" id="ring" href="#trang-chu" title="Tiến độ của bạn"><span id="ringtxt">0%</span></a>
+</div></header>
+
+<main id="view"></main>
+
+<nav class="bot"><div class="in">
+  <a href="#trang-chu" data-nav="trang-chu"><span>🏠</span>Lộ trình</a>
+  <a href="#cong-cu" data-nav="cong-cu"><span>🧰</span>Công cụ</a>
+  <a href="#go-roi" data-nav="go-roi"><span>🛟</span>Gỡ rối</a>
+  <a href="#gioi-thieu" data-nav="gioi-thieu"><span>ℹ️</span>Giới thiệu</a>
+</div></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   CẤU HÌNH – sửa phần này khi cần đổi thông tin
+   ========================================================= */
+const APP = {
+  name: 'Học làm ứng dụng cùng Claude & GitHub',
+  version: '1.0.0',
+  date: '23/11/2026',
+  author: 'Nguyễn Đức Dũng',
+  email: 'nddzungx@gmail.com',
+  url: 'https://nguyenducdungvn.github.io/hoc-lam-ung-dung-cung-claude-va-github-free/',
+  repo: 'https://github.com/nguyenducdungvn/hoc-lam-ung-dung-cung-claude-va-github-free',
+  bank: { name: 'NGUYEN DUC DUNG', bank: 'BIDV', acc: '3210256468', qr: 'img/qr.jpg' },
+  paypal: 'ndd.phateco@gmail.com'
+};
+const CHANGELOG = [
+  { v: '1.0.0', d: '23/11/2026', items: [
+    'Phát hành lần đầu: 11 chặng từ khởi động cảm hứng đến nhận chứng nhận.',
+    'Công cụ chấm điểm tên tài khoản và gợi ý tên chuyên nghiệp.',
+    'Công cụ soạn câu lệnh làm ứng dụng cho Claude.',
+    'Mẫu tài liệu README, CHANGELOG, BAN-GIAO, TINH-NANG-CHO.',
+    'Bảng gỡ rối có tìm kiếm, bảng từ vựng Anh – Việt.',
+    'Câu lệnh nhờ Claude chấm bài và giấy chứng nhận hoàn thành.',
+    'Cài lên điện thoại, dùng được khi không có mạng.'
+  ]}
+];
+
+/* ========================= LƯU TIẾN ĐỘ ========================= */
+const KEY = 'hoc-lam-app-v1';
+let S = { done: {}, checks: {}, quiz: {}, idea: '', who: '', name: '', fullname: '', gh: '', appUrl: '', repoUrl: '', fix1: '' };
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+/* ========================= TIỆN ÍCH ========================= */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const K = t => `<span class="k">${t}</span>`;
+const KG = t => `<span class="k g">${t}</span>`;
+function toast(msg, ms = 2600) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), ms); }
+async function copyText(txt) {
+  try { await navigator.clipboard.writeText(txt); toast('Đã sao chép ✓ Giờ bạn dán vào nơi cần dùng'); return; } catch (e) {}
+  try { const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); if (ok) { toast('Đã sao chép ✓'); return; } } catch (e) {}
+  toast('Không sao chép tự động được – bạn bôi đen rồi chép tay nhé');
+}
+function download(name, text, type = 'text/markdown') {
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); toast('Đang tải ' + name); }
+  catch (e) { toast('Không tải được ở đây – bấm Sao chép rồi dán vào tệp mới'); }
+}
+const strip = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
+const CLIP = {}; let clipN = 0;
+function copyBtn(text, label = '📋 Sao chép') { const id = 'c' + (++clipN); CLIP[id] = text; return `<button class="btn sm ghost" data-act="copy" data-id="${id}">${label}</button>`; }
+function dlBtn(name, text) { const id = 'c' + (++clipN); CLIP[id] = text; return `<button class="btn sm line" data-act="dl" data-id="${id}" data-name="${name}">⬇️ Tải ${name}</button>`; }
+
+/* ========================= ỨNG DỤNG MẪU CỦA TÁC GIẢ ========================= */
+const GALLERY = [
+  { ic: '⚗️', n: 'Phù thủy Phân kim', d: 'Trò chơi nhập vai học hoá học: từ học việc lên đại pháp sư, có phòng thí nghiệm 3D, sách phép, chứng nhận.', tag: 'Giáo dục', u: 'https://nguyenducdungvn.github.io/phu-thuy-phan-kim/' },
+  { ic: '🌬️', n: 'BreathSync – Hơi thở ý thức', d: 'Tập thở chậm có vòng tròn dẫn nhịp, âm thanh sóng biển, giọng đọc. Song ngữ, chạy không cần mạng.', tag: 'Sức khỏe', u: 'https://tho.hlvsuckhoe.com/' },
+  { ic: '🌳', n: 'Tôi & Gia Đình', d: 'Cây gia phả, cách xưng hô đúng vai vế, ngày giỗ âm lịch, in gia phả khổ lớn.', tag: 'Gia đình', u: 'https://giadinh.hlvsuckhoe.com/' },
+  { ic: '💪', n: 'HLV Sức Khỏe', d: 'Huấn luyện viên bỏ túi: lộ trình tập từ 10 phút/ngày, 48 bài tập minh hoạ 3D, thực đơn món Việt.', tag: 'Sức khỏe', u: 'https://app.hlvsuckhoe.com/' },
+  { ic: '🔭', n: 'Xưởng kính thiên văn', d: 'Học thiên văn từ số 0, tự thiết kế và chế tạo kính, ước tính chi phí, xem đêm nay có gì trên trời.', tag: 'Sở thích', u: 'https://thienvan.hlvsuckhoe.com/' },
+  { ic: '☢️', n: 'Ứng dụng đào tạo an toàn bức xạ', d: 'Ứng dụng nội bộ cho công ty: bài học, mô phỏng 3D, tính toán liều – phục vụ đào tạo người lao động.', tag: 'Công việc', u: '' }
+];
+
+/* ========================= TỪ VỰNG ========================= */
+const GLOSS = [
+  ['Sign up / Sign in', 'Đăng ký / Đăng nhập'], ['Username', 'Tên người dùng (nằm trong mọi đường link của bạn)'],
+  ['Repository (repo)', 'Kho chứa toàn bộ tệp của một dự án'], ['Public / Private', 'Công khai / Riêng tư'],
+  ['New repository', 'Tạo kho mới'], ['Add file → Upload files', 'Thêm tệp → Tải tệp lên'],
+  ['Create new file', 'Tạo tệp mới (gõ thẳng nội dung trên web)'], ['Commit changes', 'Lưu thay đổi (kèm một dòng ghi chú)'],
+  ['Commit message', 'Ghi chú cho lần lưu, ví dụ "Phiên bản 1.0.1 – sửa lỗi nút Lưu"'], ['Settings', 'Cài đặt'],
+  ['Pages', 'Mục xuất bản trang web miễn phí của GitHub'], ['Deploy from a branch', 'Xuất bản từ một nhánh'],
+  ['Branch / main', 'Nhánh / nhánh chính'], ['/(root)', 'Thư mục gốc của kho'], ['Save', 'Lưu'],
+  ['Actions', 'Nơi xem GitHub đang "dựng" trang web của bạn (vòng vàng: đang làm, dấu xanh: xong)'],
+  ['History', 'Lịch sử các lần lưu – dùng để lấy lại bản cũ'], ['Raw', 'Xem tệp ở dạng chữ thô để tải về'],
+  ['README', 'Tệp giới thiệu dự án, hiện ngay trang đầu kho'], ['Issue', 'Phiếu báo lỗi / góp ý'],
+  ['Pin', 'Ghim – đưa kho lên đầu trang hồ sơ'], ['Two-factor authentication (2FA)', 'Xác thực 2 lớp'],
+  ['Recovery codes', 'Mã khôi phục – cứu tài khoản khi mất điện thoại'], ['Rename', 'Đổi tên'],
+  ['Danger Zone', 'Vùng nguy hiểm – các thao tác khó hoàn tác (đổi công khai/riêng tư, xoá kho)'],
+  ['New chat', 'Cuộc trò chuyện mới với Claude'], ['Attach / Upload', 'Đính kèm tệp gửi cho Claude'],
+  ['Download / Copy', 'Tải xuống / Sao chép'], ['Preview', 'Xem trước'], ['Free plan', 'Gói miễn phí']
+];
+
+/* ========================= GỠ RỐI ========================= */
+const FIX = [
+  ['Mở link thấy chữ "404 – There isn\'t a GitHub Pages site here"', 'Chưa bật Pages, mới bật chưa đủ vài phút, gõ sai tên kho trong link, hoặc chưa có tệp index.html.', 'Vào Settings → Pages kiểm tra đã chọn main và /(root) rồi bấm Save. Đợi 1–3 phút. So từng chữ của tên kho trong link. Kiểm tra trong kho có đúng tệp <code>index.html</code>.'],
+  ['Link mở ra nhưng chỉ thấy nội dung README, không thấy ứng dụng', 'Thiếu index.html ở thư mục gốc, hoặc index.html nằm trong một thư mục con.', 'Trang đầu kho phải thấy <code>index.html</code> ngay, không phải bấm vào thư mục nào. Nếu lỡ tải cả thư mục, hãy mở thư mục trên máy rồi chọn các tệp BÊN TRONG để kéo thả.'],
+  ['Đã tải bản mới lên nhưng link vẫn hiện bản cũ', 'GitHub cần 1–3 phút để dựng lại; trình duyệt còn giữ bản cũ trong bộ nhớ đệm.', 'Xem tab Actions có dấu xanh chưa. Tải lại mạnh: Ctrl+F5 (Windows) hoặc Cmd+Shift+R (Mac); hoặc mở link trong tab ẩn danh. Ứng dụng đã cài lên điện thoại: đóng hẳn rồi mở lại 2 lần.'],
+  ['Trang trắng tinh, không hiện gì', 'Mã JavaScript bị lỗi, hoặc tệp Claude đưa bị cắt dở (Claude viết chưa xong).', 'Trên máy tính bấm F12 → tab Console, chụp màn hình dòng chữ đỏ gửi cho Claude. Kiểm tra cuối tệp có <code>&lt;/html&gt;</code> không; nếu thiếu, nói với Claude: "Tệp bị cắt dở, hãy viết lại toàn bộ index.html hoàn chỉnh".'],
+  ['Ảnh, biểu tượng không hiện', 'Sai tên tệp hoặc đường dẫn; GitHub phân biệt chữ hoa – thường (Logo.PNG khác logo.png); ảnh chưa được tải lên.', 'Đặt tên tệp toàn chữ thường, không dấu, không khoảng trắng. Tải ảnh lên đúng thư mục mà mã đang gọi. Cách đơn giản nhất: nhờ Claude nhúng ảnh nhỏ thẳng vào index.html.'],
+  ['Chạy tốt trên máy mình, lên mạng thì lỗi', 'Mã dùng đường dẫn trên máy như C:\\Users\\... hoặc tên tệp sai hoa – thường.', 'Nói với Claude: "Hãy rà và đổi mọi đường dẫn thành đường dẫn tương đối để chạy trên GitHub Pages".'],
+  ['Trên điện thoại không kéo thả được thư mục', 'Trình duyệt điện thoại chỉ chọn được từng tệp.', 'Làm bước tải lên bằng máy tính. Hoặc nhờ Claude gộp tất cả vào MỘT tệp index.html để tải từ điện thoại cũng được.'],
+  ['GitHub báo tệp quá lớn', 'Tải qua trình duyệt giới hạn 25 MB mỗi tệp.', 'Nén ảnh (ví dụ squoosh.app), không đưa video vào kho – đăng video lên YouTube rồi dán link.'],
+  ['Không nhận được email xác minh / mã đăng nhập', 'Thư rơi vào Spam, Quảng cáo, hoặc gõ sai địa chỉ email.', 'Xem các thư mục Spam/Quảng cáo/Cập nhật, đợi 2–3 phút, bấm gửi lại. Kiểm tra lại từng chữ của email.'],
+  ['Tên người dùng mình muốn đã có người dùng', 'Tên phổ biến thường đã có chủ.', 'Thêm đuôi có ý nghĩa: <code>vn</code>, nghề nghiệp (<code>-dev</code>, <code>-design</code>), hoặc đảo thứ tự tên – không thêm năm sinh hay dãy số ngẫu nhiên. Dùng Công cụ chấm tên để thử.'],
+  ['Mất điện thoại có ứng dụng xác thực 2 lớp', 'Không có mã 6 số để đăng nhập.', 'Dùng một mã trong danh sách Recovery codes đã cất từ hôm bật 2FA. Vì thế phải cất mã này ở nơi an toàn (in ra giấy, hoặc lưu trong trình quản lý mật khẩu).'],
+  ['Claude dừng giữa chừng khi đang viết mã', 'Câu trả lời quá dài hoặc kết nối gián đoạn.', 'Gõ "tiếp tục". Nếu tệp vẫn hỏng: "Hãy đưa lại toàn bộ tệp index.html hoàn chỉnh". Lần sau chia yêu cầu nhỏ hơn.'],
+  ['Claude báo hết lượt dùng của gói miễn phí', 'Gói miễn phí có giới hạn số tin nhắn trong một khoảng thời gian.', 'Đợi đến giờ Claude báo được dùng lại. Trong lúc chờ: thử ứng dụng và ghi danh sách chỉnh sửa, để lần sau gửi một lần gọn gàng. Không tạo nhiều tài khoản để lách.'],
+  ['Cuộc trò chuyện quá dài, Claude bắt đầu "quên" việc đã thống nhất', 'Mỗi cuộc trò chuyện có giới hạn độ dài.', 'Nhờ Claude cập nhật BAN-GIAO.md, rồi mở cuộc trò chuyện mới, đính kèm BAN-GIAO.md + index.html hiện tại và nói: "Hãy đọc BAN-GIAO.md rồi làm tiếp…".'],
+  ['Claude sửa chỗ này lại làm hỏng chỗ khác', 'Yêu cầu chưa khoanh vùng, hoặc Claude viết lại cả tệp.', 'Nói rõ: "Chỉ sửa đúng phần X, giữ nguyên mọi phần khác". Trước khi thay tệp mới, luôn lưu bản cũ trên máy (index-v1.0.0.html).'],
+  ['Muốn quay lại bản cũ trên GitHub', 'Bản mới tệ hơn bản cũ.', 'Bấm vào tệp index.html trong kho → History → chọn lần lưu cũ → bấm vào tên tệp → nút tải (Download raw file) → tải đè lên lại.'],
+  ['Đặt sai tên kho (repo)', '—', 'Settings → ô Repository name → sửa → Rename. Lưu ý: link ứng dụng cũng đổi theo tên mới.'],
+  ['Kho để Private nên Pages không chạy', 'Với gói miễn phí, GitHub Pages cần kho Public.', 'Settings → kéo xuống Danger Zone → Change visibility → Public.'],
+  ['Bật dịch tiếng Việt xong không tìm thấy nút trong hướng dẫn', 'Trình duyệt đã dịch tên nút sang tiếng Việt (đôi khi dịch rất lạ).', 'Tắt dịch khi thao tác (chọn "Hiển thị bản gốc"), dùng bảng từ vựng ở Chặng 4 để đối chiếu.']
+];
+
+/* ========================= MẪU VĂN BẢN ========================= */
+const T_README = `# Tên ứng dụng
+
+Một câu: ứng dụng giúp AI làm ĐƯỢC GÌ.
+
+**👉 Mở ứng dụng:** https://ten-dang-nhap.github.io/ten-kho/
+
+## Tính năng
+- Tính năng 1
+- Tính năng 2
+- Tính năng 3
+
+## Cách dùng
+1. Mở link trên.
+2. ...
+3. Cài lên điện thoại: iPhone (Safari → Chia sẻ → Thêm vào MH chính), Android (Chrome → Cài đặt ứng dụng).
+
+## Phiên bản
+1.0.0 (ngày/tháng/năm) – xem [CHANGELOG.md](CHANGELOG.md)
+
+## Tác giả
+Họ và tên · email
+Làm cùng Claude (claude.ai), xuất bản miễn phí bằng GitHub Pages.
+`;
+const T_CHANGELOG = `# Nhật ký thay đổi
+
+Quy ước số phiên bản: X.Y.Z
+- Z tăng khi sửa lỗi nhỏ (1.0.0 → 1.0.1)
+- Y tăng khi thêm tính năng (1.0.1 → 1.1.0)
+- X tăng khi thay đổi lớn (1.4.2 → 2.0.0)
+
+## 1.0.1 – ngày/tháng/năm
+- Sửa: ...
+
+## 1.0.0 – ngày/tháng/năm
+- Phát hành lần đầu: ...
+`;
+const T_BANGIAO = `# Bàn giao kỹ thuật và kinh nghiệm – Tên ứng dụng
+
+Cập nhật: ngày/tháng/năm · Phiên bản 1.0.0 · Chủ dự án: Họ tên (email)
+
+Tài liệu này để chính mình, hoặc Claude ở một cuộc trò chuyện mới, làm tiếp mà không phải giải thích lại từ đầu.
+Khi nhờ Claude: đính kèm tệp này + index.html và nói "Hãy đọc BAN-GIAO.md rồi làm tiếp: ...".
+
+## 1. Tóm tắt dự án
+- Người dùng chính: ...
+- Vấn đề cần giải quyết: ...
+- Quyết định đã chốt (đừng đổi nếu chủ dự án chưa đồng ý):
+  - ngôn ngữ, cách xưng hô: ...
+  - màu sắc, phong cách: ...
+  - dữ liệu lưu ở đâu: ...
+
+## 2. Địa chỉ
+| Thành phần | Địa chỉ |
+|---|---|
+| Ứng dụng | https://ten-dang-nhap.github.io/ten-kho/ |
+| Kho mã | https://github.com/ten-dang-nhap/ten-kho |
+
+## 3. Cấu trúc tệp
+- index.html: toàn bộ giao diện và mã
+- README.md, CHANGELOG.md, docs/BAN-GIAO.md, docs/TINH-NANG-CHO.md
+
+## 4. Cách cập nhật
+1. Nhờ Claude sửa, nhận tệp index.html hoàn chỉnh, tăng số phiên bản.
+2. GitHub → Add file → Upload files → kéo tệp mới (cùng tên sẽ ghi đè) → Commit changes.
+3. Đợi 1–3 phút, tải lại mạnh để kiểm tra.
+
+## 5. Bài học kinh nghiệm
+- Điều đã thử mà không được: ...
+- Lỗi đã gặp và cách sửa: ...
+
+## 6. Việc tiếp theo
+Xem docs/TINH-NANG-CHO.md
+`;
+const T_CHO = `# Danh sách tính năng chờ làm – Tên ứng dụng
+
+Cập nhật: ngày/tháng/năm, sau phiên bản 1.0.0.
+Mỗi phiên bản mới, thêm ý tưởng vào cuối danh sách; làm xong thì chuyển xuống "Đã làm".
+
+## Chờ làm
+1. ...
+2. ...
+
+## Đã làm
+- (phiên bản) ...
+`;
+
+/* ========================= CÁC CHẶNG ========================= */
+const IDEAS = ['Sổ chi tiêu cá nhân', 'Lịch học & nhắc bài tập', 'Thẻ học từ vựng', 'Tính điểm trung bình học kỳ', 'Sổ công thức nấu ăn của mẹ', 'Theo dõi thói quen mỗi ngày', 'Quản lý đơn hàng bán online nhỏ', 'Lịch giỗ, sinh nhật gia đình', 'Ôn thi trắc nghiệm một môn', 'Danh mục sản phẩm cho cửa hàng nhà mình'];
+
+const CH = [
+/* ---------------- 0 ---------------- */
+{ ic: '🔥', t: 'Khởi động: Vì sao bạn nên học?', time: '10 phút', goal: 'Thấy rõ mình sẽ làm được gì và chọn ý tưởng đầu tiên.',
+body: () => `
+<p>Chào bạn! Trước khi bấm bất cứ nút nào, mình muốn bạn trả lời thầm một câu: <b>có việc gì lặp đi lặp lại, rắc rối, hay "giá mà có cái app làm hộ" trong cuộc sống của bạn không?</b></p>
+<p>Ngày trước, muốn có một ứng dụng bạn phải học lập trình vài năm, hoặc thuê người làm. Hôm nay bạn chỉ cần ba thứ: <b>một vấn đề có thật</b>, <b>khả năng diễn đạt rõ ràng</b> và <b>sự kiên nhẫn chỉnh sửa</b>. Phần viết mã, Claude làm cùng bạn. Phần đưa lên mạng, GitHub cho bạn miễn phí.</p>
+
+<h3>👀 Những ứng dụng thật đã được làm theo đúng cách này</h3>
+<p class="small muted">Tất cả do tác giả chương trình làm cùng Claude và xuất bản miễn phí trên GitHub. Hãy mở thử ít nhất 2 cái.</p>
+<div class="gal">${GALLERY.map(a => `<div class="app"><div class="ic">${a.ic}</div><span class="pill">${a.tag}</span><b>${a.n}</b><div class="small muted">${a.d}</div>${a.u ? `<div style="margin-top:8px"><a class="btn sm ghost" href="${a.u}" target="_blank" rel="noopener">Mở xem ↗</a></div>` : '<div class="tiny muted" style="margin-top:8px">Dùng nội bộ, không mở công khai</div>'}</div>`).join('')}</div>
+<div class="tip">Để ý nhé: từ <b>gia đình</b> (gia phả), <b>sức khỏe</b>, <b>sở thích</b> (thiên văn), <b>dạy học</b> (hoá học) đến <b>công việc</b> (an toàn bức xạ) – ứng dụng tốt nhất luôn bắt đầu từ nhu cầu của chính người làm ra nó.</div>
+
+<h3>🎯 Học xong, bạn sẽ có</h3>
+<ul>
+<li><b>Một ứng dụng chạy thật</b>, có đường link gửi cho bất kỳ ai, mở được trên điện thoại.</li>
+<li><b>Một hồ sơ GitHub chuyên nghiệp</b>: tên đẹp, ảnh, giới thiệu, và sản phẩm đầu tiên được ghim.</li>
+<li><b>Kỹ năng "ra đề bài" cho AI</b> – kỹ năng mà gần như ngành nào cũng sẽ cần.</li>
+<li><b>Quy trình làm việc của người chuyên nghiệp</b>: thử, báo lỗi, đánh số phiên bản, ghi chép bàn giao.</li>
+<li><b>Giấy chứng nhận hoàn thành</b> có tên bạn và link ứng dụng của bạn.</li>
+</ul>
+
+<h3>📁 Vì sao đây là một phần hồ sơ năng lực của bạn?</h3>
+<p>Một tờ CV ghi "có khả năng tự học, giải quyết vấn đề" thì ai cũng ghi được. Nhưng một đường link <code>github.com/ten-cua-ban</code> cho người khác <b>thấy tận mắt</b>: bạn đã làm gì, làm từ ngày nào, sửa bao nhiêu lần, viết tài liệu cẩn thận ra sao. Nhà tuyển dụng, thầy cô, đối tác đều có thể mở xem. Đó là bằng chứng sống – và nó lớn dần theo từng ứng dụng bạn làm.</p>
+<div class="note">💸 <b>Hoàn toàn miễn phí:</b> gói miễn phí của Claude đủ để đi hết chương trình; GitHub và GitHub Pages miễn phí cho kho công khai. Bạn không cần thẻ ngân hàng.</div>
+<div class="warnbox">🔞 <b>Chương trình dành cho người từ 18 tuổi.</b> Điều khoản sử dụng của Claude yêu cầu người dùng từ 18 tuổi trở lên.</div>
+
+<h3>💡 Ý tưởng ứng dụng đầu tiên của bạn</h3>
+<p class="small">Đừng nghĩ to quá. Ứng dụng đầu tiên nên nhỏ, làm xong trong một buổi, và <b>chính bạn sẽ dùng</b>. Bấm một gợi ý hoặc tự viết:</p>
+<div>${IDEAS.map(i => `<button class="idea" data-act="idea" data-v="${esc(i)}">${i}</button>`).join('')}</div>
+<label class="f" for="ideaIn">Ứng dụng mình muốn làm là…</label>
+<input type="text" id="ideaIn" data-bind="idea" value="${esc(S.idea)}" placeholder="Ví dụ: Sổ chi tiêu cho sinh viên, nhắc mình khi tiêu quá tay">
+<label class="f" for="whoIn">Ai sẽ dùng nó?</label>
+<input type="text" id="whoIn" data-bind="who" value="${esc(S.who)}" placeholder="Ví dụ: mình và bạn cùng phòng">
+<p class="tiny muted">Ý tưởng được lưu lại trên máy bạn và tự điền vào công cụ soạn câu lệnh ở Chặng 5.</p>
+<div class="okbox">Một lời hứa nhỏ: <b>bạn không cần giỏi, bạn chỉ cần bắt đầu</b>. Lỗi sẽ xuất hiện – và mỗi lỗi bạn sửa được là một kỹ năng bạn có thêm. Mình đi cùng bạn từng bước.</div>`,
+checks: [{ t: 'Mình đã mở xem ít nhất 2 ứng dụng mẫu' }, { t: 'Mình đã ghi ý tưởng ứng dụng đầu tiên ở ô bên trên' }, { t: 'Mình đã dành ra khoảng 3–4 giờ (có thể chia nhiều buổi) để đi hết chương trình' }],
+quiz: [
+ { q: 'Vì sao tài khoản GitHub được xem là một phần hồ sơ năng lực?', o: ['Vì tài khoản GitHub phải trả phí nên rất có giá trị', 'Vì người khác xem tận mắt được sản phẩm bạn làm và quá trình bạn làm', 'Vì công ty nào cũng bắt buộc phải có GitHub'], a: 1, w: 'Hồ sơ GitHub là bằng chứng có thể kiểm chứng: sản phẩm, lịch sử chỉnh sửa, tài liệu – không chỉ là lời tự giới thiệu.' },
+ { q: 'Để bắt đầu chương trình, bạn cần biết lập trình đến mức nào?', o: ['Phải thành thạo JavaScript', 'Không cần; quan trọng là biết mình muốn giải quyết vấn đề gì và diễn đạt rõ ràng', 'Phải học xong một khoá công nghệ thông tin'], a: 1, w: 'Claude viết mã cùng bạn. Việc của bạn là hiểu vấn đề, mô tả rõ, thử và yêu cầu chỉnh sửa.' }
+]},
+/* ---------------- 1 ---------------- */
+{ ic: '🤖', t: 'Tạo tài khoản Claude', time: '10 phút', goal: 'Đăng nhập được Claude và gửi câu đầu tiên bằng tiếng Việt.', skip: 'Mình đã có tài khoản Claude → sang chặng tiếp',
+body: () => `
+<p><b>Claude</b> là trợ lý trí tuệ nhân tạo của công ty Anthropic. Trong chương trình này, Claude đóng vai <b>người thợ giỏi</b>: bạn mô tả, Claude viết mã, bạn kiểm tra và yêu cầu sửa.</p>
+<div class="warnbox">🔞 Claude chỉ dành cho người <b>từ 18 tuổi trở lên</b>. Mỗi người một tài khoản, không dùng chung.</div>
+<h3>Các bước đăng ký (trên máy tính hoặc điện thoại)</h3>
+<ol class="steps">
+<li>Mở trình duyệt, vào <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>. Trên điện thoại có thể cài ứng dụng <b>Claude</b> từ App Store hoặc Google Play.</li>
+<li>Chọn ${K('Continue with Google')} (nhanh nhất nếu bạn có Gmail) hoặc nhập email rồi bấm ${K('Continue with email')}.</li>
+<li>Nếu dùng email: mở hộp thư, lấy <b>mã xác minh</b> hoặc bấm đường link Claude gửi. Không thấy thư? Xem thư mục Spam/Quảng cáo.</li>
+<li>Nhập tên bạn muốn Claude gọi, xác nhận bạn đủ 18 tuổi và đồng ý điều khoản. Một số trường hợp Claude có thể yêu cầu xác minh số điện thoại.</li>
+<li>Khi được hỏi chọn gói, chọn gói <b>miễn phí (Free)</b>. Bạn luôn nâng cấp được sau này nếu cần.</li>
+<li>Gõ thử: <i>"Chào Claude, mình đang bắt đầu học làm ứng dụng. Hãy giới thiệu ngắn gọn bạn giúp được mình những gì."</i></li>
+</ol>
+<h3>Gói miễn phí và gói trả phí khác nhau thế nào?</h3>
+<ul>
+<li><b>Miễn phí:</b> đủ để làm ứng dụng nhỏ trong chương trình. Có giới hạn số tin nhắn trong một khoảng thời gian; hết lượt thì đợi đến giờ được dùng tiếp.</li>
+<li><b>Trả phí:</b> nhiều lượt hơn, nhiều tính năng hơn. Chỉ cân nhắc khi bạn đã làm ứng dụng thường xuyên. Giá và quyền lợi xem trực tiếp trong Claude vì có thể thay đổi.</li>
+</ul>
+<div class="tip">💡 Mẹo tiết kiệm lượt: <b>gom nhiều yêu cầu vào một tin nhắn</b> được đánh số (1, 2, 3…), thay vì gửi từng câu lẻ tẻ.</div>
+<h3>🔐 Giữ tài khoản an toàn</h3>
+<ul><li>Không chia sẻ tài khoản cho người khác (điều khoản không cho phép, và lịch sử trò chuyện là của riêng bạn).</li><li>Không gửi cho Claude mật khẩu, số thẻ, căn cước của bạn hay người khác.</li><li>Dùng xong trên máy công cộng thì đăng xuất.</li></ul>`,
+checks: [{ t: 'Mình đã đăng nhập được Claude' }, { t: 'Mình đã gửi thử một câu bằng tiếng Việt và nhận được trả lời' }, { t: 'Đã cài ứng dụng Claude trên điện thoại', opt: 1 }],
+quiz: [
+ { q: 'Có được dùng chung một tài khoản Claude với bạn bè không?', o: ['Được, miễn là chia nhau thời gian', 'Không, mỗi người một tài khoản theo điều khoản sử dụng', 'Được nếu là gói trả phí'], a: 1, w: 'Điều khoản của Claude không cho chia sẻ tài khoản. Mỗi người tự tạo tài khoản riêng – miễn phí mà.' },
+ { q: 'Gói miễn phí báo hết lượt, bạn nên làm gì?', o: ['Tạo thêm tài khoản khác để lách', 'Bỏ cuộc vì miễn phí không đủ dùng', 'Đợi đến giờ được dùng lại, trong lúc đó thử ứng dụng và gom danh sách chỉnh sửa'], a: 2, w: 'Thời gian chờ là lúc tốt để thử kỹ và viết yêu cầu gọn gàng – lần sau tiết kiệm lượt hơn.' }
+]},
+/* ---------------- 2 ---------------- */
+{ ic: '🏷️', t: 'Đặt tên tài khoản chuyên nghiệp', time: '15 phút', goal: 'Chọn được tên GitHub và email mà 10 năm sau bạn vẫn tự hào.',
+body: () => `
+<p>Tên tài khoản là <b>"biển hiệu" đầu tiên</b> người khác nhìn thấy. Với GitHub, nó còn quan trọng hơn bạn nghĩ: tên người dùng <b>nằm trong đường link mọi ứng dụng bạn xuất bản</b>:</p>
+<p class="c"><code style="font-size:1.05rem">https://<b>ten-cua-ban</b>.github.io/so-chi-tieu/</code></p>
+<p>Bạn sẽ gửi link này cho thầy cô, nhà tuyển dụng, khách hàng. Hãy chọn một cái tên bạn không ngại đọc to trong buổi phỏng vấn.</p>
+<div class="vs">
+<div class="bad"><b>❌ Nên tránh</b><ul class="small"><li><code>boycute2005</code> – năm sinh + biệt danh</li><li><code>khoa_pro_vip_99</code> – có ký tự GitHub không nhận, nghe như tên game</li><li><code>xxlonelyxx</code> – cảm xúc nhất thời</li><li><code>user84726</code> – không ai biết là bạn</li></ul></div>
+<div class="good"><b>✅ Nên dùng</b><ul class="small"><li><code>tranminhkhoa</code> – họ tên đầy đủ</li><li><code>khoa-tran</code> – tên + họ, kiểu quốc tế</li><li><code>tranminhkhoavn</code> – thêm "vn" khi tên đã có người dùng</li><li><code>khoatran-design</code> – thêm lĩnh vực</li></ul></div>
+</div>
+<h3>7 nguyên tắc vàng</h3>
+<ol>
+<li><b>Dùng tên thật</b>, không dấu: người khác tìm ra bạn và nhớ bạn.</li>
+<li><b>Ngắn, dễ đọc thành tiếng</b>: 6–20 ký tự là đẹp.</li>
+<li><b>Không năm sinh, không dãy số ngẫu nhiên</b>: lộ tuổi, trông "chữa cháy".</li>
+<li><b>Không biệt danh, cảm xúc, từ lóng</b>: cute, pro, vip, lonely, king…</li>
+<li><b>Chỉ chữ thường, số và dấu gạch nối</b> (<code>-</code>). GitHub không nhận dấu tiếng Việt, khoảng trắng, dấu chấm, gạch dưới; tối đa 39 ký tự.</li>
+<li><b>Thống nhất một tên</b> cho GitHub, email công việc, LinkedIn… để người khác nhận ra là cùng một người.</li>
+<li><b>Nghĩ dài hạn</b>: tên này đi cùng bạn qua nhiều công việc, đừng gắn với trường hay công ty hiện tại.</li>
+</ol>
+<div class="note">📌 <b>Ví dụ thật từ tác giả:</b> tác giả có hai tài khoản GitHub là <code>nguyenducdungvn</code> và <code>nddzungx</code>. Cả hai đều dùng được, nhưng hãy so sánh: <code>nguyenducdungvn</code> = họ tên đầy đủ + "vn", ai nghe một lần cũng gõ lại đúng; <code>nddzungx</code> ngắn gọn nhưng người khác khó đoán đúng chính tả nếu chỉ nghe qua. Bài học: <b>tên đầy đủ dễ tìm, tên viết tắt dễ gõ nhưng khó nhớ</b> – hãy cân nhắc trước khi chọn.</div>
+<h3>Ngoài tên người dùng, chuẩn bị thêm</h3>
+<ul>
+<li><b>Email chuyên nghiệp:</b> <code>tranminhkhoa@gmail.com</code> hoặc <code>khoa.tran@gmail.com</code> – không dùng email kiểu <code>hotboy_9x@...</code>. Tạo Gmail mới nếu cần, miễn phí.</li>
+<li><b>Tên hiển thị (Name):</b> viết đầy đủ có dấu: <i>Trần Minh Khoa</i>.</li>
+<li><b>Ảnh đại diện:</b> ảnh chân dung rõ mặt, nền đơn giản, ánh sáng tốt. Ngại để mặt thì dùng một hình minh hoạ lịch sự.</li>
+<li><b>Một dòng giới thiệu (Bio):</b> <i>"Sinh viên Kinh tế | Làm ứng dụng nhỏ giải quyết vấn đề thật"</i>.</li>
+<li><b>Tên kho (repository):</b> chữ thường, không dấu, nối bằng gạch: <code>so-chi-tieu</code>, <code>the-hoc-tu-vung</code>.</li>
+</ul>
+<div class="okbox">🧪 Mở <a href="#cong-cu-ten"><b>Công cụ chấm điểm tên</b></a> để thử tên của bạn và nhận gợi ý từ họ tên thật.</div>`,
+checks: [{ t: 'Mình đã chấm điểm ít nhất một tên bằng công cụ' }, { t: 'Mình đã chọn được tên GitHub (và đã thử mở github.com/tên-đó để xem còn trống không)' }, { t: 'Mình đã chuẩn bị ảnh đại diện và một dòng giới thiệu' }],
+quiz: [
+ { q: 'Tên GitHub nào chuyên nghiệp nhất?', o: ['boycute2005', 'tranminhkhoa', 'khoa_pro_vip_99'], a: 1, w: 'Tên thật, gọn, không số, không biệt danh. "khoa_pro_vip_99" còn có dấu gạch dưới mà GitHub không nhận.' },
+ { q: 'Vì sao tên người dùng GitHub quan trọng hơn bạn nghĩ?', o: ['Vì nó nằm trong đường link của mọi ứng dụng bạn xuất bản', 'Vì không bao giờ đổi được', 'Vì GitHub tính phí theo độ dài tên'], a: 0, w: 'Link ứng dụng có dạng ten-cua-ban.github.io/ten-kho. Tên có thể đổi, nhưng đổi xong mọi link cũ sẽ hỏng.' }
+]},
+/* ---------------- 3 ---------------- */
+{ ic: '🐙', t: 'Tạo tài khoản GitHub', time: '20 phút', goal: 'Có tài khoản GitHub an toàn với hồ sơ đầy đủ.', skip: 'Mình đã có GitHub → sang chặng tiếp',
+body: () => `
+<p><b>GitHub</b> là nơi hàng chục triệu người làm phần mềm cất giữ và chia sẻ mã. Với bạn, GitHub là <b>"tủ hồ sơ"</b> chứa ứng dụng, và cũng là <b>"máy chủ miễn phí"</b> đưa ứng dụng lên mạng (GitHub Pages).</p>
+<div class="tip">Đã có tài khoản rồi? Vẫn nên đọc phần <b>Hoàn thiện hồ sơ</b> và <b>Xác thực 2 lớp</b> bên dưới.</div>
+<h3>Đăng ký</h3>
+<ol class="steps">
+<li>Vào <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>.</li>
+<li>Nhập <b>Email</b> (email chuyên nghiệp đã chuẩn bị ở Chặng 2).</li>
+<li>Tạo <b>Password</b> mạnh: từ 15 ký tự trở lên, hoặc ít nhất 8 ký tự có cả chữ thường và số. Đừng dùng lại mật khẩu Facebook hay email.</li>
+<li>Nhập <b>Username</b> đã chọn. GitHub báo đỏ nghĩa là đã có người dùng – quay lại công cụ chấm tên để chọn phương án khác.</li>
+<li>Bấm ${KG('Continue')} / ${KG('Create account')}, giải câu đố xác minh "bạn là người".</li>
+<li>Mở email, nhập <b>mã xác minh</b> GitHub gửi tới.</li>
+<li>Các câu hỏi khảo sát (bạn làm nghề gì, dùng để làm gì…) có thể bỏ qua. Chọn gói <b>Free</b>.</li>
+</ol>
+<h3>Hoàn thiện hồ sơ (5 phút làm đẹp "bộ mặt" của bạn)</h3>
+<ol class="steps">
+<li>Bấm ảnh đại diện góc trên phải → ${K('Settings')}. Trang đầu là <b>Public profile</b>.</li>
+<li><b>Name:</b> họ tên đầy đủ có dấu. <b>Bio:</b> một dòng giới thiệu. <b>Location:</b> thành phố của bạn.</li>
+<li><b>Profile picture</b> → ${K('Edit')} → ${K('Upload a photo')} → chọn ảnh chân dung.</li>
+<li>Kéo xuống bấm ${KG('Update profile')}.</li>
+</ol>
+<h3>🔐 Bật xác thực 2 lớp (2FA) – bắt buộc làm</h3>
+<p>GitHub yêu cầu xác thực 2 lớp với người đưa mã lên. Đây cũng là thói quen bảo mật của người chuyên nghiệp.</p>
+<ol class="steps">
+<li>Cài một ứng dụng xác thực trên điện thoại: <b>Google Authenticator</b> hoặc <b>Microsoft Authenticator</b> (miễn phí).</li>
+<li>GitHub → ${K('Settings')} → ${K('Password and authentication')} → ${KG('Enable two-factor authentication')}.</li>
+<li>Mở ứng dụng xác thực, quét mã QR trên màn hình, nhập mã 6 số đang hiện.</li>
+<li><b>Tải hoặc chép Recovery codes</b> (mã khôi phục) và cất ở nơi an toàn: in ra giấy hoặc lưu trong trình quản lý mật khẩu. Mất điện thoại mà không có mã này thì rất khó lấy lại tài khoản.</li>
+</ol>
+<details><summary>⭐ Nâng cao: Trang giới thiệu bản thân (Profile README)</summary>
+<p>Tạo một kho có tên <b>trùng đúng tên người dùng</b> của bạn (ví dụ <code>tranminhkhoa/tranminhkhoa</code>), tích ${K('Add a README file')}. Nội dung README này sẽ hiện ngay đầu trang hồ sơ – như một tấm danh thiếp.</p>
+<p>Nhờ Claude: <i>"Viết giúp mình README hồ sơ GitHub ngắn gọn, chuyên nghiệp bằng tiếng Việt: mình là …, đang học/làm …, quan tâm …, các ứng dụng đã làm: …"</i></p>
+</details>`,
+checks: [{ t: 'Mình đã tạo tài khoản GitHub và xác minh email' }, { t: 'Mình đã điền Name, Bio và ảnh đại diện' }, { t: 'Mình đã bật xác thực 2 lớp và cất mã khôi phục' }, { t: 'Đã tạo Profile README', opt: 1 }],
+quiz: [
+ { q: 'Mã khôi phục (Recovery codes) dùng để làm gì?', o: ['Để đổi tên người dùng', 'Để vào lại tài khoản khi mất điện thoại có ứng dụng xác thực', 'Để mở khoá gói trả phí'], a: 1, w: 'Cất mã khôi phục ở nơi an toàn, tách khỏi điện thoại.' },
+ { q: 'Ảnh đại diện GitHub nên là gì?', o: ['Ảnh nhân vật hoạt hình yêu thích', 'Ảnh chân dung rõ mặt hoặc hình minh hoạ lịch sự', 'Để trống cho bí ẩn'], a: 1, w: 'Hồ sơ có ảnh thật tạo cảm giác tin cậy hơn nhiều.' }
+]},
+/* ---------------- 4 ---------------- */
+{ ic: '🇻🇳', t: 'Dùng bằng tiếng Việt khi chưa thạo tiếng Anh', time: '10 phút', goal: 'Không còn sợ giao diện tiếng Anh.',
+body: () => `
+<div class="note">ℹ️ <b>Sự thật cần biết (tháng 11/2026):</b> Claude và GitHub <b>chưa có giao diện tiếng Việt</b> trong phần cài đặt ngôn ngữ. Nhưng đừng lo – có ba cách xử lý rất hiệu quả.</div>
+<h3>1. Trò chuyện với Claude bằng tiếng Việt</h3>
+<p>Giao diện có thể là tiếng Anh, nhưng bạn cứ gõ tiếng Việt – Claude hiểu và trả lời bằng tiếng Việt. Đây là phần quan trọng nhất, và nó hoạt động rất tốt.</p>
+<h3>2. Nhờ trình duyệt dịch trang sang tiếng Việt</h3>
+<ul>
+<li><b>Chrome (máy tính):</b> bấm chuột phải vào chỗ trống trên trang → ${K('Dịch sang Tiếng Việt')}. Hoặc bấm biểu tượng dịch ở cuối thanh địa chỉ.</li>
+<li><b>Edge:</b> biểu tượng dịch trên thanh địa chỉ → chọn Tiếng Việt.</li>
+<li><b>Chrome trên Android:</b> menu ⋮ → ${K('Dịch…')}.</li>
+<li><b>Safari trên iPhone:</b> nút ${K('aA')} trên thanh địa chỉ → ${K('Dịch sang tiếng Việt')}.</li>
+</ul>
+<div class="warnbox">⚠️ Dịch máy đôi khi đổi tên nút rất lạ (ví dụ "Commit" thành "Cam kết", "Pages" thành "Trang"). Khi đang làm theo hướng dẫn mà không tìm thấy nút, hãy chọn <b>Hiển thị bản gốc</b> và tra bảng bên dưới.</div>
+<h3>3. Bảng từ vựng hay gặp</h3>
+<div class="tw"><table><tr><th>Tiếng Anh</th><th>Nghĩa</th></tr>${GLOSS.map(g => `<tr><td><b>${g[0]}</b></td><td>${g[1]}</td></tr>`).join('')}</table></div>
+<div class="tip">💡 Mẹo học tiếng Anh "ăn theo": mỗi lần gặp một từ mới, đọc to cả tiếng Anh và nghĩa. Sau 2–3 ứng dụng, bạn sẽ thuộc gần hết bảng này mà không cần cố.</div>`,
+checks: [{ t: 'Mình đã thử dịch một trang GitHub sang tiếng Việt và biết cách xem lại bản gốc' }, { t: 'Mình đã đọc qua bảng từ vựng' }],
+quiz: [
+ { q: 'Claude chưa có giao diện tiếng Việt, vậy bạn trò chuyện với Claude thế nào?', o: ['Phải viết bằng tiếng Anh', 'Cứ viết tiếng Việt, Claude hiểu và trả lời tiếng Việt', 'Phải dùng Google Dịch trước khi gửi'], a: 1, w: 'Giao diện là một chuyện, ngôn ngữ trò chuyện là chuyện khác. Bạn cứ dùng tiếng Việt.' },
+ { q: '"Repository" nghĩa là gì?', o: ['Kho chứa toàn bộ tệp của một dự án', 'Bản báo cáo', 'Tài khoản trả phí'], a: 0, w: 'Mỗi ứng dụng là một repository (repo, kho).' }
+]},
+/* ---------------- 5 ---------------- */
+{ ic: '🧠', t: 'Tư duy và cách ra lệnh cho Claude', time: '30–45 phút', goal: 'Có phiên bản 1.0.0 của ứng dụng trong tay.',
+body: () => `
+<p>Hãy nghĩ về Claude như một <b>người thợ rất giỏi nhưng không đọc được suy nghĩ của bạn</b>. Bạn là <b>chủ nhà</b>: bạn biết mình cần gì. Người thợ biết cách làm. Ngôi nhà đẹp hay không phụ thuộc vào việc chủ nhà mô tả rõ đến đâu.</p>
+<h3>Bộ 5 câu hỏi trước khi viết câu lệnh</h3>
+<ol>
+<li><b>Ai dùng?</b> Chính bạn, bố mẹ, khách hàng… (người lớn tuổi cần chữ to, nút to).</li>
+<li><b>Vấn đề gì?</b> Hiện tại đang khó khăn, mất thời gian ở đâu?</li>
+<li><b>Làm được gì?</b> Chỉ 3–5 tính năng cần nhất cho phiên bản đầu.</li>
+<li><b>Trông thế nào?</b> Màu sắc, phong cách, dùng trên điện thoại hay máy tính.</li>
+<li><b>Ràng buộc kỹ thuật?</b> Một tệp <code>index.html</code>, chạy trên GitHub Pages, dữ liệu lưu trên máy, không cần đăng nhập.</li>
+</ol>
+<div class="vs">
+<div class="bad"><b>❌ Câu lệnh mơ hồ</b><p class="small">"Làm cho mình app quản lý chi tiêu."</p><p class="tiny">Claude phải tự đoán: cho ai, tiền gì, lưu ở đâu, giao diện ra sao… và thường đoán khác ý bạn.</p></div>
+<div class="good"><b>✅ Câu lệnh rõ ràng</b><p class="small">"Làm ứng dụng sổ chi tiêu cho sinh viên ở trọ. Ghi khoản chi theo nhóm (ăn uống, đi lại, học tập), đặt hạn mức tháng, cảnh báo khi vượt 80%, xem biểu đồ tròn. Dùng trên điện thoại, màu xanh lá nhẹ nhàng, tiếng Việt. Tất cả trong một tệp index.html, lưu dữ liệu trên máy. Hỏi mình tối đa 5 câu trước khi làm."</p></div>
+</div>
+<h3>4 thói quen của người ra lệnh giỏi</h3>
+<ul>
+<li><b>Bắt đầu nhỏ:</b> phiên bản 1.0.0 chỉ cần chạy được những thứ cốt lõi. Tính năng hay ho để sau.</li>
+<li><b>Để Claude hỏi lại:</b> câu "hãy hỏi mình trước khi làm" giúp tránh làm sai cả buổi.</li>
+<li><b>Duyệt kế hoạch trước:</b> yêu cầu Claude tóm tắt sẽ làm gì, bạn đồng ý rồi mới viết mã.</li>
+<li><b>Luôn có phần Giới thiệu:</b> tên, phiên bản, lời cảm ơn người dùng, tác giả, liên hệ. Đây là "chữ ký" của người làm sản phẩm.</li>
+</ul>
+<div class="okbox">🛠️ Dùng <a href="#cong-cu-lenh"><b>Công cụ soạn câu lệnh</b></a>: điền vài ô, công cụ ghép thành câu lệnh hoàn chỉnh để bạn sao chép sang Claude.</div>
+<h3>Sau khi gửi câu lệnh</h3>
+<ol class="steps">
+<li>Trả lời các câu hỏi Claude đặt ra, càng cụ thể càng tốt.</li>
+<li>Đọc kế hoạch Claude tóm tắt, sửa nếu chưa đúng ý, rồi nói "Đồng ý, hãy làm".</li>
+<li>Claude tạo ứng dụng và thường hiện <b>bản xem trước</b> ngay trong cuộc trò chuyện. Bấm thử luôn!</li>
+<li>Tìm nút ${K('Download')} (tải xuống) để lưu tệp về máy, đặt đúng tên <code>index.html</code>. Không thấy nút? Nói: <i>"Hãy cho mình tệp index.html hoàn chỉnh để tải về"</i>.</li>
+<li>Tạo trên máy một thư mục riêng cho dự án (ví dụ <code>so-chi-tieu</code>) và lưu tệp vào đó.</li>
+</ol>`,
+checks: [{ t: 'Mình đã soạn câu lệnh (bằng công cụ hoặc tự viết đủ 5 ý)' }, { t: 'Mình đã gửi cho Claude và trả lời các câu hỏi của Claude' }, { t: 'Mình đã có phiên bản 1.0.0 và tải tệp index.html về máy' }],
+quiz: [
+ { q: 'Câu lệnh nào sẽ cho kết quả tốt hơn?', o: ['"Làm app học tiếng Anh."', '"Làm thẻ học từ vựng tiếng Anh cho người đi làm, mỗi ngày 10 từ, lật thẻ xem nghĩa, đánh dấu từ đã thuộc, dùng trên điện thoại, một tệp index.html. Hỏi mình trước khi làm."'], a: 1, w: 'Câu thứ hai trả lời đủ: ai dùng, làm gì, trông thế nào, ràng buộc kỹ thuật – và mời Claude hỏi lại.' },
+ { q: 'Phiên bản đầu tiên nên có bao nhiêu tính năng?', o: ['Càng nhiều càng tốt cho ấn tượng', 'Ít: 3–5 tính năng cần nhất, chạy ổn định', 'Chỉ cần giao diện đẹp, tính năng để sau'], a: 1, w: 'Nhỏ mà chạy tốt thắng to mà hỏng. Tính năng thêm dần qua các phiên bản sau.' }
+]},
+/* ---------------- 6 ---------------- */
+{ ic: '🔍', t: 'Xem thử và yêu cầu chỉnh sửa', time: '30 phút', goal: 'Biết thử như người dùng thật và yêu cầu sửa đúng chỗ.',
+body: () => `
+<p>Phiên bản đầu tiên hiếm khi hoàn hảo – kể cả với người làm phần mềm chuyên nghiệp. Sự khác biệt nằm ở <b>cách bạn thử và cách bạn nói</b>.</p>
+<h3>Vòng lặp 4 bước: Thử → Ghi → Nhờ → Kiểm</h3>
+<ol class="steps">
+<li><b>Thử như người lạ:</b> mở tệp index.html bằng trình duyệt (bấm đúp vào tệp). Bấm mọi nút, nhập dữ liệu sai thử xem, xoay ngang điện thoại, thử trên cả máy tính lẫn điện thoại. Đưa cho một người thân dùng thử mà <b>không giải thích gì</b> – chỗ họ lúng túng chính là chỗ cần sửa.</li>
+<li><b>Ghi lại:</b> viết danh sách đánh số mọi điều chưa ổn. Chụp màn hình chỗ lỗi.</li>
+<li><b>Nhờ Claude sửa:</b> gửi cả danh sách trong một tin nhắn (3–5 việc mỗi lần là vừa), kèm ảnh chụp.</li>
+<li><b>Kiểm lại:</b> tải bản mới, thử lại đúng những chỗ vừa sửa và cả những chỗ cũ (đôi khi sửa chỗ này hỏng chỗ kia).</li>
+</ol>
+<h3>Mẫu báo lỗi hiệu quả: Ở đâu – Làm gì – Thấy gì – Mong gì</h3>
+<pre class="out">${esc(T_BUG)}</pre>${copyBtn(T_BUG)}
+<h3>Mẫu xin chỉnh sửa giao diện, tính năng</h3>
+<pre class="out">${esc(T_TWEAK)}</pre>${copyBtn(T_TWEAK)}
+<h3>Đánh số phiên bản như người chuyên nghiệp</h3>
+<div class="tw"><table><tr><th>Thay đổi</th><th>Ví dụ</th></tr>
+<tr><td>Sửa lỗi nhỏ</td><td>1.0.0 → <b>1.0.1</b></td></tr>
+<tr><td>Thêm tính năng mới</td><td>1.0.1 → <b>1.1.0</b></td></tr>
+<tr><td>Thay đổi lớn, làm lại nhiều</td><td>1.4.2 → <b>2.0.0</b></td></tr></table></div>
+<div class="tip">💾 <b>Luôn giữ bản cũ:</b> trước khi thay bằng tệp mới, đổi tên tệp cũ thành <code>index-v1.0.0.html</code>. Bản mới tệ hơn thì quay lại được ngay.</div>`,
+checks: [{ t: 'Mình đã thử ứng dụng trên cả điện thoại và máy tính' }, { t: 'Mình đã yêu cầu Claude chỉnh sửa ít nhất một lần, theo mẫu' }, { t: 'Mình đã lưu bản cũ trước khi thay bản mới' }],
+quiz: [
+ { q: 'Một tin báo lỗi hiệu quả cần có gì?', o: ['"App bị lỗi, sửa giúp mình"', 'Ở màn hình nào – bấm gì – thấy gì – mong muốn gì, kèm ảnh chụp', 'Chỉ cần gửi ảnh chụp là đủ'], a: 1, w: 'Càng cụ thể, Claude càng sửa trúng ngay lần đầu – tiết kiệm lượt dùng.' },
+ { q: 'Bản 1.0.1 thêm tính năng mới thì số phiên bản tiếp theo là?', o: ['1.0.2', '1.1.0', '2.0.0'], a: 1, w: 'Thêm tính năng: tăng số giữa và đưa số cuối về 0.' }
+]},
+/* ---------------- 7 ---------------- */
+{ ic: '📒', t: 'Ghi lại kinh nghiệm để bàn giao', time: '20 phút', goal: 'Có bộ tài liệu để bất kỳ lúc nào cũng làm tiếp được.',
+body: () => `
+<p>Một tuần sau, bạn sẽ quên mình đã thống nhất gì với Claude. Claude ở cuộc trò chuyện mới cũng không nhớ gì. <b>Tài liệu bàn giao là "trí nhớ" của dự án</b> – và là dấu hiệu rõ nhất của một người làm việc chuyên nghiệp.</p>
+<h3>Bộ 4 tài liệu (học từ cách tác giả làm các ứng dụng của mình)</h3>
+<div class="tw"><table><tr><th>Tệp</th><th>Dùng để</th></tr>
+<tr><td><code>README.md</code></td><td>Giới thiệu dự án, <b>link mở ứng dụng ngay dòng đầu</b>, tính năng, cách dùng. Hiện ngay trang đầu kho GitHub.</td></tr>
+<tr><td><code>CHANGELOG.md</code></td><td>Nhật ký thay đổi theo từng phiên bản.</td></tr>
+<tr><td><code>docs/BAN-GIAO.md</code></td><td>Mọi thứ để làm tiếp: người dùng, mục tiêu, <b>quyết định đã chốt</b>, cấu trúc tệp, cách cập nhật, bài học kinh nghiệm.</td></tr>
+<tr><td><code>docs/TINH-NANG-CHO.md</code></td><td>Ý tưởng chưa làm – mỗi phiên bản thêm vào, làm xong thì gạch đi.</td></tr></table></div>
+<div class="note">✨ <b>Câu thần chú để làm tiếp ở cuộc trò chuyện mới:</b><br>Đính kèm <code>BAN-GIAO.md</code> + <code>index.html</code> rồi viết: <i>"Hãy đọc BAN-GIAO.md rồi làm tiếp: [việc cần làm]."</i></div>
+<h3>Mẫu tài liệu</h3>
+<details><summary>README.md</summary><pre class="out">${esc(T_README)}</pre><div class="row">${copyBtn(T_README)}${dlBtn('README.md', T_README)}</div></details>
+<details><summary>CHANGELOG.md</summary><pre class="out">${esc(T_CHANGELOG)}</pre><div class="row">${copyBtn(T_CHANGELOG)}${dlBtn('CHANGELOG.md', T_CHANGELOG)}</div></details>
+<details><summary>BAN-GIAO.md</summary><pre class="out">${esc(T_BANGIAO)}</pre><div class="row">${copyBtn(T_BANGIAO)}${dlBtn('BAN-GIAO.md', T_BANGIAO)}</div></details>
+<details><summary>TINH-NANG-CHO.md</summary><pre class="out">${esc(T_CHO)}</pre><div class="row">${copyBtn(T_CHO)}${dlBtn('TINH-NANG-CHO.md', T_CHO)}</div></details>
+<h3>Cách nhanh nhất: nhờ Claude viết</h3>
+<p>Cuối mỗi buổi làm việc, gửi câu này trong cùng cuộc trò chuyện:</p>
+<pre class="out">${esc(T_DOCS)}</pre>${copyBtn(T_DOCS)}
+<div class="tip">💡 Phần <b>"Bài học kinh nghiệm"</b> trong BAN-GIAO là phần quý nhất. Ghi cả những gì đã thử mà <b>không thành công</b> – để lần sau không đi lại đường cũ.</div>`,
+checks: [{ t: 'Mình đã có README.md' }, { t: 'Mình đã có CHANGELOG.md' }, { t: 'Mình đã có docs/BAN-GIAO.md (và TINH-NANG-CHO.md nếu có ý tưởng chờ làm)' }],
+quiz: [
+ { q: 'BAN-GIAO.md dùng để làm gì?', o: ['Để khoe với bạn bè', 'Để chính bạn hoặc Claude ở cuộc trò chuyện mới làm tiếp mà không phải giải thích lại', 'Để GitHub chấm điểm'], a: 1, w: 'Đó là trí nhớ của dự án, đặc biệt là các quyết định đã chốt và bài học kinh nghiệm.' },
+ { q: 'Cuộc trò chuyện quá dài, Claude bắt đầu "quên". Bạn làm gì?', o: ['Nhắc lại toàn bộ từ đầu trong cùng cuộc trò chuyện', 'Mở cuộc trò chuyện mới, đính kèm BAN-GIAO.md và index.html hiện tại', 'Bỏ dự án làm cái mới'], a: 1, w: 'Cuộc trò chuyện mới + tài liệu bàn giao = Claude nắm lại toàn bộ dự án trong vài giây.' }
+]},
+/* ---------------- 8 ---------------- */
+{ ic: '🚀', t: 'Đưa ứng dụng lên GitHub (kéo thả trên web)', time: '25 phút', goal: 'Ứng dụng có đường link chạy thật trên mạng.',
+body: () => `
+<p>Toàn bộ làm trên trình duyệt, <b>không cần cài phần mềm</b>. Nên làm bằng <b>máy tính</b> cho dễ kéo thả.</p>
+<h3>A. Tạo kho (repository)</h3>
+<ol class="steps">
+<li>Đăng nhập GitHub → góc trên phải bấm ${K('+')} → ${K('New repository')}.</li>
+<li><b>Repository name:</b> tên kho chữ thường, không dấu, nối bằng gạch, ví dụ <code>so-chi-tieu</code>. Tên này sẽ nằm trong link ứng dụng.</li>
+<li><b>Description:</b> một câu mô tả, ví dụ "Sổ chi tiêu cho sinh viên ở trọ".</li>
+<li>Chọn ${K('Public')} (bắt buộc để dùng GitHub Pages miễn phí).</li>
+<li>Không cần tích "Add a README file" (bạn đã có README riêng). Bấm ${KG('Create repository')}.</li>
+</ol>
+<h3>B. Tải tệp lên</h3>
+<ol class="steps">
+<li>Trên trang kho còn trống, bấm dòng chữ ${K('uploading an existing file')}. (Kho đã có tệp thì bấm ${K('Add file')} → ${K('Upload files')}.)</li>
+<li>Mở thư mục dự án trên máy, <b>chọn các tệp bên trong</b> (<code>index.html</code>, <code>README.md</code>, <code>CHANGELOG.md</code>…) và kéo thả vào khung trên trang GitHub. Kéo cả thư mục <code>docs</code> vào thì GitHub giữ nguyên thư mục.</li>
+<li>Kiểm tra: tệp trang chính phải tên <b>đúng</b> <code>index.html</code> – chữ thường, không phải <code>Index.html</code> hay <code>index (1).html</code>.</li>
+<li>Ô ghi chú ở dưới, gõ: <code>Phiên bản 1.0.0</code> → bấm ${KG('Commit changes')}. Đợi tải xong.</li>
+</ol>
+<div class="tip">📄 Muốn tạo tệp trong thư mục <code>docs</code> trực tiếp trên web: ${K('Add file')} → ${K('Create new file')} → gõ tên <code>docs/BAN-GIAO.md</code> (gõ dấu <code>/</code> là GitHub tự tạo thư mục) → dán nội dung → ${KG('Commit changes')}.</div>
+<h3>C. Bật GitHub Pages để có link</h3>
+<ol class="steps">
+<li>Trong kho, bấm ${K('Settings')} (thanh trên cùng của kho, không phải Settings tài khoản).</li>
+<li>Menu bên trái chọn ${K('Pages')}.</li>
+<li>Mục <b>Source</b> chọn ${K('Deploy from a branch')}. Mục <b>Branch</b> chọn ${K('main')} và ${K('/(root)')} → ${K('Save')}.</li>
+<li>Đợi 1–3 phút (xem tiến trình ở tab ${K('Actions')}: vòng vàng là đang làm, dấu xanh là xong). Tải lại trang Pages, link hiện ở đầu trang: <code>https://ten-cua-ban.github.io/so-chi-tieu/</code></li>
+<li>Bấm ${K('Visit site')} – ứng dụng của bạn đã lên mạng! 🎉 Mở thử trên điện thoại.</li>
+</ol>
+<h3>D. Gắn link vào trang đầu kho</h3>
+<ol class="steps">
+<li>Về trang chính của kho, bên phải mục <b>About</b> bấm biểu tượng bánh răng ⚙️.</li>
+<li>Tích ${K('Use your GitHub Pages website')} → ${KG('Save changes')}. Giờ ai vào kho cũng thấy link ứng dụng.</li>
+<li>Mở README.md (biểu tượng bút chì) và dán link thật vào dòng "Mở ứng dụng".</li>
+</ol>
+<h3>E. Cập nhật phiên bản mới về sau</h3>
+<ol class="steps">
+<li>${K('Add file')} → ${K('Upload files')} → kéo tệp <code>index.html</code> mới vào (cùng tên sẽ <b>ghi đè</b> tệp cũ).</li>
+<li>Ghi chú: <code>Phiên bản 1.0.1 – sửa lỗi nút Lưu</code> → ${KG('Commit changes')}. Nhớ cập nhật CHANGELOG.md.</li>
+<li>Đợi 1–3 phút, mở link và tải lại mạnh (Ctrl+F5) để xem bản mới.</li>
+</ol>
+<div class="okbox">⭐ <b>Ghim lên hồ sơ:</b> vào trang hồ sơ <code>github.com/ten-cua-ban</code> → ${K('Customize your pins')} → chọn kho này. Ứng dụng đầu tiên sẽ nằm ngay "mặt tiền" hồ sơ năng lực của bạn.</div>`,
+checks: [{ t: 'Mình đã tạo kho Public với tên chuẩn' }, { t: 'Mình đã tải index.html và các tài liệu lên' }, { t: 'Mình đã bật GitHub Pages' }, { t: 'Mình đã mở được link ứng dụng trên điện thoại' }, { t: 'Mình đã gắn link vào mục About của kho' }],
+quiz: [
+ { q: 'Tệp trang chính của ứng dụng phải tên là gì?', o: ['Index.HTML', 'trangchu.html', 'index.html'], a: 2, w: 'GitHub Pages tìm đúng tệp index.html (chữ thường) ở thư mục gốc.' },
+ { q: 'Link GitHub Pages của một kho có dạng nào?', o: ['https://github.com/ten-kho', 'https://ten-dang-nhap.github.io/ten-kho/', 'https://pages.com/ten-dang-nhap'], a: 1, w: 'Tên đăng nhập + .github.io + / tên kho. Đó là lý do tên tài khoản quan trọng!' }
+]},
+/* ---------------- 9 ---------------- */
+{ ic: '🛟', t: 'Xử lý vướng mắc', time: 'Khi cần', goal: 'Biết tìm cách sửa khi gặp lỗi thường gặp.',
+body: () => `
+<p>Gặp lỗi là <b>bình thường</b> – người làm phần mềm lâu năm cũng gặp hằng ngày. Kỹ năng thật sự là <b>bình tĩnh tìm nguyên nhân</b>. Dưới đây là những vướng mắc hay gặp nhất, có ô tìm kiếm ở trang <a href="#go-roi">Gỡ rối</a>.</p>
+<h3>Quy trình 3 bước khi gặp lỗi lạ</h3>
+<ol class="steps">
+<li><b>Mô tả lại</b> bằng mẫu Ở đâu – Làm gì – Thấy gì – Mong gì (Chặng 6).</li>
+<li><b>Chụp màn hình</b> chỗ lỗi; trên máy tính bấm F12 → tab Console, chụp cả dòng chữ đỏ.</li>
+<li><b>Hỏi Claude</b>: <i>"Mình gặp lỗi sau khi làm theo bước … Ảnh đính kèm. Hãy giải thích nguyên nhân dễ hiểu và chỉ mình sửa từng bước."</i></li>
+</ol>
+${fixList()}
+<div class="tip">💪 Mỗi lỗi bạn tự sửa được, hãy ghi vào phần "Bài học kinh nghiệm" của BAN-GIAO.md. Đó là tài sản của riêng bạn.</div>`,
+checks: [{ t: 'Mình đã đọc qua các vướng mắc thường gặp và biết chỗ tìm khi cần' }],
+quiz: [
+ { q: 'Đã tải bản mới lên nhưng link vẫn hiện bản cũ. Việc nên làm đầu tiên?', o: ['Xoá kho tạo lại từ đầu', 'Đợi 1–3 phút rồi tải lại mạnh (Ctrl+F5) hoặc mở tab ẩn danh', 'Đổi tên tệp thành index2.html'], a: 1, w: 'GitHub cần vài phút để dựng lại, và trình duyệt hay giữ bản cũ trong bộ nhớ đệm.' },
+ { q: 'Ứng dụng hiện trang trắng tinh. Bạn nên gửi gì cho Claude?', o: ['Ảnh chụp dòng lỗi màu đỏ ở F12 → Console', 'Chỉ câu "app trắng trơn"', 'Không gửi gì, tự làm lại từ đầu'], a: 0, w: 'Dòng lỗi màu đỏ cho Claude biết chính xác lỗi ở đâu.' }
+]},
+/* ---------------- 10 ---------------- */
+{ ic: '🎓', t: 'Nộp bài – nhận góp ý – chúc mừng', time: '30 phút', goal: 'Hoàn thiện ứng dụng theo góp ý và nhận chứng nhận.',
+body: () => `
+<p>Bạn đã đi một chặng đường dài. Giờ là lúc để một "người thầy" xem sản phẩm của bạn. Ở đây, người thầy đó là Claude – được hướng dẫn để <b>góp ý cụ thể, công bằng và khích lệ</b>.</p>
+<h3>Bước 1. Điền thông tin bài nộp</h3>
+<label class="f" for="nmIn">Họ và tên (in trên chứng nhận)</label>
+<input type="text" id="nmIn" data-bind="name" value="${esc(S.name)}" placeholder="Trần Minh Khoa">
+<label class="f" for="auIn">Link ứng dụng (GitHub Pages)</label>
+<input type="url" id="auIn" data-bind="appUrl" value="${esc(S.appUrl)}" placeholder="https://ten-cua-ban.github.io/ten-kho/">
+<label class="f" for="ruIn">Link kho mã (GitHub)</label>
+<input type="url" id="ruIn" data-bind="repoUrl" value="${esc(S.repoUrl)}" placeholder="https://github.com/ten-cua-ban/ten-kho">
+<h3>Bước 2. Nhờ Claude chấm bài lần 1</h3>
+<p class="small">Mở <b>cuộc trò chuyện mới</b> trên Claude, dán câu lệnh dưới đây. Nếu Claude báo không mở được link, hãy đính kèm tệp <code>index.html</code> và <code>README.md</code>.</p>
+<pre class="out" id="rv1"></pre><div id="rv1b"></div>
+<h3>Bước 3. Sửa theo góp ý</h3>
+<p class="small">Chọn <b>tối đa 3 việc quan trọng nhất</b> Claude đề xuất, nhờ Claude sửa (trong cùng cuộc trò chuyện làm ứng dụng, hoặc cuộc mới kèm BAN-GIAO.md), tăng phiên bản, cập nhật CHANGELOG, tải lên GitHub.</p>
+<label class="f" for="fxIn">Mình đã sửa những gì? (để Claude so sánh ở lần 2)</label>
+<textarea id="fxIn" data-bind="fix1" placeholder="1. Đổi màu nút Lưu cho dễ thấy&#10;2. Thêm thông báo khi nhập thiếu số tiền&#10;3. README thêm ảnh chụp màn hình">${esc(S.fix1)}</textarea>
+<h3>Bước 4. Nhờ Claude xem lại lần 2</h3>
+<pre class="out" id="rv2"></pre><div id="rv2b"></div>
+<h3>Bước 5. Ghi vào hồ sơ năng lực</h3>
+<p class="small">Thêm vào CV hoặc hồ sơ cá nhân mục <b>Dự án cá nhân</b>, theo mẫu:</p>
+<pre class="out" id="cvOut"></pre><div id="cvB"></div>
+<div class="okbox">Khi đã tick đủ danh sách bên dưới và bấm <b>Hoàn thành chặng</b>, giấy chứng nhận của bạn sẽ mở ra. 🎓</div>`,
+after: () => renderReview(),
+checks: [{ t: 'Mình đã nhận góp ý lần 1 từ Claude' }, { t: 'Mình đã sửa và tải phiên bản mới lên GitHub' }, { t: 'Mình đã nhận góp ý lần 2 và Claude xác nhận đã đạt' }, { t: 'Mình đã ghim kho lên hồ sơ GitHub' }],
+quiz: [
+ { q: 'Claude góp ý 10 điểm cần sửa. Bạn nên làm gì?', o: ['Sửa hết cả 10 trong một lần', 'Chọn tối đa 3 việc quan trọng nhất sửa trước, phần còn lại ghi vào TINH-NANG-CHO.md', 'Bỏ qua vì ứng dụng đã chạy được'], a: 1, w: 'Sửa từng ít một giúp dễ kiểm tra và ít phát sinh lỗi mới.' },
+ { q: 'Ghi ứng dụng vào CV thế nào cho thuyết phục?', o: ['Chỉ ghi "biết làm app"', 'Tên ứng dụng + link + vấn đề giải quyết + kết quả/người dùng', 'Dán toàn bộ mã nguồn vào CV'], a: 1, w: 'Người đọc CV muốn thấy bạn giải quyết vấn đề gì, và bấm link xem được ngay.' }
+]}
+];
+
+/* ---- văn bản mẫu dùng trong chặng 6, 7 ---- */
+var T_BUG = `Mình gặp lỗi ở ứng dụng [tên ứng dụng], phiên bản [1.0.0]:
+- Ở đâu: màn hình [tên màn hình / mục]
+- Mình làm gì: bấm [nút] sau khi nhập [dữ liệu]
+- Mình thấy gì: [điều xảy ra] (ảnh chụp đính kèm)
+- Mình mong gì: [điều lẽ ra phải xảy ra]
+- Thiết bị: [điện thoại/máy tính], trình duyệt [Chrome/Safari]
+
+Chỉ sửa lỗi này, giữ nguyên mọi phần khác. Tăng phiên bản lên 1.0.1, ghi vào nhật ký thay đổi trong phần Giới thiệu, rồi đưa mình tệp index.html hoàn chỉnh.`;
+var T_TWEAK = `Mình đã thử ứng dụng, muốn chỉnh những điểm sau:
+1. [Ví dụ: chữ ở danh sách hơi nhỏ, tăng cỡ chữ cho dễ đọc trên điện thoại]
+2. [Ví dụ: thêm nút Xoá cho từng khoản chi, có hỏi lại trước khi xoá]
+3. [Ví dụ: đổi màu chủ đạo sang xanh lá nhạt]
+
+Trước khi làm, hãy liệt kê lại bạn sẽ sửa gì để mình xác nhận. Giữ nguyên các phần không nhắc tới. Làm xong tăng phiên bản (thêm tính năng thì lên 1.1.0) và đưa mình tệp index.html hoàn chỉnh.`;
+var T_DOCS = `Hãy viết (hoặc cập nhật) cho dự án này 4 tệp Markdown bằng tiếng Việt, mỗi tệp một khối riêng để mình tải về:
+1. README.md – link mở ứng dụng ở dòng đầu, tính năng, cách dùng, phiên bản, tác giả.
+2. CHANGELOG.md – các phiên bản đã làm đến giờ.
+3. docs/BAN-GIAO.md – người dùng, mục tiêu, quyết định đã chốt, cấu trúc tệp, cách cập nhật, bài học kinh nghiệm (cả những gì đã thử không được), việc tiếp theo.
+4. docs/TINH-NANG-CHO.md – các ý tưởng chưa làm.
+Viết sao cho một người khác (hoặc bạn ở cuộc trò chuyện mới) đọc xong là làm tiếp được ngay.`;
+
+/* ========================= HÀM DỰNG GIAO DIỆN ========================= */
+function fixList(withSearch) {
+  return (withSearch ? `<div class="search"><input type="text" id="fixQ" placeholder="🔎 Gõ triệu chứng, ví dụ: 404, trắng, ảnh, email…"></div>` : '') +
+    `<div id="fixWrap">${FIX.map(f => `<details data-s="${esc(strip((f[0] + ' ' + f[1] + ' ' + f[2]).toLowerCase()))}"><summary>${f[0]}</summary><p class="small"><b>Nguyên nhân:</b> ${f[1]}</p><p class="small" style="margin-bottom:0"><b>Cách sửa:</b> ${f[2]}</p></details>`).join('')}</div>`;
+}
+function reqChecks(i) { return CH[i].checks.map((c, j) => c.opt ? null : j).filter(j => j !== null); }
+function allChecked(i) { const ck = S.checks[i] || {}; return reqChecks(i).every(j => ck[j]); }
+function doneCount() { return CH.filter((c, i) => S.done[i]).length; }
+function nextIdx() { const k = CH.findIndex((c, i) => !S.done[i]); return k < 0 ? CH.length - 1 : k; }
+function updRing() { const p = Math.round(doneCount() / CH.length * 100); $('#ring').style.setProperty('--p', p); $('#ringtxt').textContent = p + '%'; }
+
+function homeView() {
+  const n = doneCount(), nx = nextIdx(), all = n === CH.length;
+  return `
+<section class="card hero">
+  <h1>${n === 0 ? 'Làm ứng dụng đầu tiên của bạn – miễn phí, từ con số 0' : all ? 'Bạn đã hoàn thành chương trình! 🎉' : 'Chào mừng bạn quay lại! 👋'}</h1>
+  <p>${n === 0 ? 'Không cần biết lập trình. Bạn mang ý tưởng, Claude viết mã cùng bạn, GitHub đưa ứng dụng lên mạng – và hồ sơ năng lực của bạn có thêm một sản phẩm thật.' : all ? 'Giấy chứng nhận của bạn luôn ở đây. Ứng dụng tiếp theo sẽ là gì?' : `Bạn đã đi được ${n}/${CH.length} chặng. Tiếp tục nào – từng bước nhỏ là đủ.`}</p>
+  <div class="row">${all ? `<a class="btn white" href="#chung-nhan">🎓 Xem chứng nhận</a>` : `<a class="btn white" href="#chang-${nx}">${n === 0 ? '🚀 Bắt đầu ngay' : '▶️ Học tiếp: Chặng ' + nx}</a>`}<a class="btn amber" href="#gioi-thieu">☕ Giới thiệu</a></div>
+</section>
+${S.idea ? `<div class="card"><span class="pill amber">Ý tưởng của bạn</span><h3 style="margin:.4em 0 0">💡 ${esc(S.idea)}</h3>${S.who ? `<div class="small muted">Dành cho: ${esc(S.who)}</div>` : ''}</div>` : ''}
+<h2>🗺️ Lộ trình 11 chặng</h2>
+<div class="map">${CH.map((c, i) => `<a class="stage ${S.done[i] ? 'done' : ''} ${i === nx && !all ? 'next' : ''}" href="#chang-${i}"><div class="num">${c.ic}</div><div><b>Chặng ${i}. ${c.t}</b><div class="meta">⏱ ${c.time} · ${c.goal}</div></div><div class="st">${S.done[i] ? '✅' : i === nx ? '👉' : ''}</div></a>`).join('')}</div>
+<div class="card" style="margin-top:14px"><h3>🧰 Công cụ đi kèm</h3><div class="row"><a class="btn sm ghost" href="#cong-cu-ten">🏷️ Chấm điểm tên tài khoản</a><a class="btn sm ghost" href="#cong-cu-lenh">✍️ Soạn câu lệnh cho Claude</a><a class="btn sm ghost" href="#go-roi">🛟 Gỡ rối</a></div></div>
+<p class="foot">Phiên bản ${APP.version} · © 2026 ${APP.author}</p>`;
+}
+
+function chapterView(i) {
+  const c = CH[i], ck = S.checks[i] || {}, qz = S.quiz[i] || {};
+  const ok = allChecked(i);
+  return `
+<div class="card">
+  <div class="chead"><div class="bigic">${c.ic}</div><div><span class="pill">Chặng ${i} / ${CH.length - 1}</span> <span class="pill amber">⏱ ${c.time}</span>${S.done[i] ? ' <span class="pill ok">✓ Đã xong</span>' : ''}<h1 style="margin-top:.3em">${c.t}</h1><div class="small muted">🎯 ${c.goal}</div></div></div>
+  ${c.skip && !S.done[i] ? `<div style="margin-top:12px"><button class="btn sm line" data-act="skip" data-i="${i}">⏭️ ${c.skip}</button></div>` : ''}
+</div>
+<div class="card">${c.body()}</div>
+<div class="card"><h3>✅ Việc cần làm</h3>
+${c.checks.map((x, j) => `<label class="check ${ck[j] ? 'on' : ''}"><input type="checkbox" data-act="check" data-i="${i}" data-j="${j}" ${ck[j] ? 'checked' : ''}><span>${x.t}${x.opt ? ' <span class="tiny muted">(tuỳ chọn)</span>' : ''}</span></label>`).join('')}
+</div>
+<div class="card quiz"><h3>❓ Kiểm tra nhanh</h3><p class="small muted">Không tính điểm – chỉ để bạn chắc mình đã nắm ý chính.</p>
+${c.quiz.map((q, k) => { const ans = qz[k]; return `<div class="q">${k + 1}. ${q.q}</div>${q.o.map((o, m) => `<button class="opt ${ans != null ? (m === q.a ? 'right' : (m === ans ? 'wrong' : '')) : ''}" data-act="quiz" data-i="${i}" data-k="${k}" data-m="${m}">${o}</button>`).join('')}${ans != null ? `<div class="why">${ans === q.a ? '🎉 Chính xác! ' : '💡 Chưa đúng – không sao cả. '}${q.w}</div>` : ''}`; }).join('')}
+</div>
+<button class="btn ${S.done[i] ? 'ok' : ''} block" data-act="done" data-i="${i}" ${ok || S.done[i] ? '' : 'disabled'}>${S.done[i] ? '✅ Đã hoàn thành chặng này' : ok ? '🏁 Hoàn thành chặng ' + i : 'Tick đủ các việc cần làm để hoàn thành chặng'}</button>
+<div class="navbtns">${i > 0 ? `<a class="btn sm line" href="#chang-${i - 1}">← Chặng ${i - 1}</a>` : '<span></span>'}${i < CH.length - 1 ? `<a class="btn sm line" href="#chang-${i + 1}">Chặng ${i + 1} →</a>` : `<a class="btn sm line" href="#chung-nhan">Chứng nhận →</a>`}</div>`;
+}
+
+function renderReview() {
+  const a = S.appUrl || '[link ứng dụng]', r = S.repoUrl || '[link kho GitHub]', idea = S.idea || '[ứng dụng của mình]', who = S.who || '[người dùng]';
+  const p1 = `Bạn hãy đóng vai một người thầy tận tâm, đang chấm bài cuối khoá "Học làm ứng dụng cùng Claude & GitHub". Học viên là người mới, chưa biết lập trình.
+
+Ứng dụng của mình: ${a}
+Kho mã: ${r}
+Ứng dụng là: ${idea}, dành cho: ${who}
+
+Hãy mở link (nếu không mở được, mình sẽ đính kèm index.html và README.md) và góp ý theo thứ tự:
+1. Ít nhất 3 điều mình đã làm tốt.
+2. Lỗi hoặc chỗ khó dùng – chỉ rõ ở màn hình nào, khi làm gì.
+3. Tối đa 3 việc nên sửa ngay, xếp theo mức quan trọng, kèm câu lệnh mẫu để mình gửi lại cho Claude sửa.
+4. README và hồ sơ GitHub đã chuyên nghiệp chưa, cần thêm gì.
+5. Chấm sao (1–5) cho: Chạy được · Dễ dùng · Hữu ích · Trình bày · Tài liệu.
+
+Giọng văn khích lệ, cụ thể, dễ hiểu.`;
+  const p2 = `Mình đã sửa ứng dụng theo góp ý lần trước và tải phiên bản mới lên.
+Ứng dụng: ${a}
+Kho mã: ${r}
+Những gì mình đã sửa:
+${S.fix1 || '1. ...\n2. ...\n3. ...'}
+
+Hãy xem lại, so sánh với lần góp ý trước và chấm sao lại 5 tiêu chí. Nếu ứng dụng đã đạt yêu cầu của một sản phẩm đầu tay (chạy ổn định, dùng được, có README và phần Giới thiệu), hãy xác nhận "ĐẠT" và gửi mình một lời chúc mừng. Nếu chưa, hãy chỉ ra tối đa 2 việc cuối cùng cần làm.`;
+  const cv = `DỰ ÁN CÁ NHÂN
+${idea} – ${a}
+• Vấn đề: [vấn đề ứng dụng giải quyết] cho ${who}.
+• Việc mình làm: phân tích nhu cầu, mô tả yêu cầu và làm ứng dụng cùng trợ lý AI Claude; kiểm thử, sửa lỗi qua [số] phiên bản; viết tài liệu bàn giao; xuất bản bằng GitHub Pages.
+• Kết quả: [số người dùng / thời gian tiết kiệm / phản hồi].
+• Mã nguồn: ${r}`;
+  const set = (id, txt, bid) => { const el = document.getElementById(id); if (el) { el.textContent = txt; document.getElementById(bid).innerHTML = copyBtn(txt, '📋 Sao chép câu lệnh'); } };
+  set('rv1', p1, 'rv1b'); set('rv2', p2, 'rv2b'); set('cvOut', cv, 'cvB');
+  const cb = document.getElementById('cvB'); if (cb) cb.innerHTML = copyBtn(cv, '📋 Sao chép mẫu CV');
+}
+
+/* ---------- CÔNG CỤ ---------- */
+const BADW = ['cute', 'kute', 'baby', 'boy', 'girl', 'love', 'cool', 'vip', 'xinh', 'angel', 'devil', 'killer', 'lonely', '9x', '8x', '2k', 'xxx', 'gamer', 'noob', 'boss', 'princess', 'handsome', 'idol', 'deptrai', 'dethuong', 'crazy', 'lazy', 'hacker', 'sexy', 'pro'];
+function scoreName(u, full) {
+  const raw = (u || '').trim(); if (!raw) return null;
+  const l = raw.toLowerCase(), r = []; let s = 100;
+  if (/[^a-z0-9-]/i.test(raw)) { s -= 40; r.push(['bad', 'Có ký tự GitHub không nhận. Chỉ dùng chữ không dấu, số và dấu gạch nối (-) – không dấu tiếng Việt, khoảng trắng, dấu chấm hay gạch dưới.']); }
+  if (/^-|-$/.test(raw)) { s -= 20; r.push(['bad', 'Không được bắt đầu hoặc kết thúc bằng dấu gạch nối.']); }
+  if (/--/.test(raw)) { s -= 15; r.push(['bad', 'Không dùng hai dấu gạch nối liền nhau.']); }
+  if (raw.length > 39) { s -= 40; r.push(['bad', 'GitHub chỉ cho tối đa 39 ký tự.']); }
+  else if (raw.length > 20) { s -= 12; r.push(['warn', `Hơi dài (${raw.length} ký tự). Tên 6–20 ký tự dễ nhớ và dễ gõ hơn.`]); }
+  if (raw.length < 4) { s -= 15; r.push(['warn', 'Quá ngắn, người khác khó đoán ra bạn là ai.']); }
+  if (/(19[5-9]\d|20[0-2]\d)/.test(l)) { s -= 20; r.push(['warn', 'Có năm sinh: lộ tuổi, và tên trông "cũ" dần theo năm tháng.']); }
+  else if (/\d{2,}/.test(l)) { s -= 15; r.push(['warn', 'Có dãy số: khó nhớ, trông như tên "chữa cháy" khi tên đẹp đã có người dùng.']); }
+  const hit = BADW.filter(w => w === 'pro' ? /(^|[^a-z])pro($|[^a-z])|pro\d|^pro/.test(l) : l.includes(w));
+  if (hit.length) { s -= 25; r.push(['warn', `Có từ "${hit.join('", "')}": hợp với mạng xã hội giải trí, chưa hợp với hồ sơ nghề nghiệp.`]); }
+  if (/(.)\1\1/.test(l)) { s -= 10; r.push(['warn', 'Có ký tự lặp 3 lần liền nhau, dễ gõ nhầm.']); }
+  const letters = l.replace(/[^a-z]/g, '');
+  if (letters && !/[aeiouy]/.test(letters)) { s -= 10; r.push(['warn', 'Toàn phụ âm, người khác khó đọc thành tiếng.']); }
+  else if (/[bcdfghjklmnpqrstvwxz]{5,}/.test(letters)) { s -= 8; r.push(['warn', 'Có cụm nhiều phụ âm liền nhau, khó đọc thành tiếng.']); }
+  if (full) {
+    const parts = strip(full).toLowerCase().split(/\s+/).filter(p => p.length > 1);
+    if (parts.length && !parts.some(p => l.includes(p))) { s -= 10; r.push(['info', 'Tên không chứa phần nào trong họ tên thật – người khác khó tìm ra bạn.']); }
+  }
+  if (/[A-Z]/.test(raw)) r.push(['info', 'GitHub không phân biệt hoa – thường; link ứng dụng của bạn sẽ là chữ thường.']);
+  s = Math.max(0, Math.min(100, s));
+  if (!r.some(x => x[0] === 'bad' || x[0] === 'warn')) r.unshift(['ok', 'Gọn, sạch, dễ đọc. Tên này dùng tốt cho hồ sơ nghề nghiệp lâu dài.']);
+  return { s, r, l };
+}
+function suggest(full, field) {
+  const p = strip(full).toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
+  if (p.length < 2) return [];
+  const ho = p[0], ten = p[p.length - 1], dem = p.slice(1, -1), all = p.join('');
+  const ini = p.slice(0, -1).map(x => x[0]).join('');
+  const out = [all, ten + '-' + ho, ten + ho, all + 'vn', ini + ten, ho + ten, (dem.length ? dem[dem.length - 1] : '') + ten + '-' + ho];
+  if (field) out.push(ten + ho + '-' + field, all + '-' + field);
+  return [...new Set(out.filter(x => x && x.length >= 4 && x.length <= 39 && !/^-/.test(x)))].slice(0, 8);
+}
+function scoreColor(s) { return s >= 85 ? '#18946a' : s >= 65 ? '#d48806' : '#c81e3a'; }
+
+function toolsView() {
+  return `<div class="card"><h1>🧰 Công cụ</h1><p class="muted">Hai công cụ dùng xuyên suốt chương trình.</p><div class="row"><a class="btn ghost" href="#cong-cu-ten">🏷️ Chấm điểm tên tài khoản</a><a class="btn ghost" href="#cong-cu-lenh">✍️ Soạn câu lệnh cho Claude</a></div></div>
+  <div class="card"><h3>📄 Mẫu tài liệu dự án</h3><div class="row">${dlBtn('README.md', T_README)}${dlBtn('CHANGELOG.md', T_CHANGELOG)}${dlBtn('BAN-GIAO.md', T_BANGIAO)}${dlBtn('TINH-NANG-CHO.md', T_CHO)}</div><p class="tiny muted">Xem và sao chép nội dung ở <a href="#chang-7">Chặng 7</a>.</p></div>
+  <div class="card"><h3>🗒️ Mẫu câu gửi Claude</h3>
+  <details><summary>Báo lỗi</summary><pre class="out">${esc(T_BUG)}</pre>${copyBtn(T_BUG)}</details>
+  <details><summary>Xin chỉnh sửa</summary><pre class="out">${esc(T_TWEAK)}</pre>${copyBtn(T_TWEAK)}</details>
+  <details><summary>Viết tài liệu bàn giao</summary><pre class="out">${esc(T_DOCS)}</pre>${copyBtn(T_DOCS)}</details>
+  <details><summary>Làm tiếp ở cuộc trò chuyện mới</summary><pre class="out">${esc(T_CONT)}</pre>${copyBtn(T_CONT)}</details></div>`;
+}
+var T_CONT = `(Đính kèm: BAN-GIAO.md và index.html phiên bản mới nhất)
+
+Hãy đọc BAN-GIAO.md rồi làm tiếp dự án này. Việc lần này:
+1. ...
+2. ...
+Giữ nguyên các quyết định đã chốt trong BAN-GIAO.md. Làm xong hãy tăng phiên bản, đưa mình index.html hoàn chỉnh và cập nhật BAN-GIAO.md, CHANGELOG.md.`;
+
+function nameToolView() {
+  return `<div class="card"><h1>🏷️ Chấm điểm tên tài khoản</h1><p class="muted">Gõ thử tên bạn định dùng cho GitHub. Công cụ chấm điểm theo 7 nguyên tắc ở <a href="#chang-2">Chặng 2</a> và gợi ý tên từ họ tên thật.</p>
+  <label class="f" for="fnIn">Họ và tên của bạn (có dấu)</label><input type="text" id="fnIn" data-bind="fullname" value="${esc(S.fullname)}" placeholder="Trần Minh Khoa">
+  <label class="f" for="fdIn">Lĩnh vực (để gợi ý thêm, không bắt buộc)</label>
+  <select id="fdIn"><option value="">— Không thêm —</option><option value="dev">dev – lập trình</option><option value="design">design – thiết kế</option><option value="data">data – dữ liệu</option><option value="edu">edu – giáo dục</option><option value="art">art – nghệ thuật</option><option value="eng">eng – kỹ thuật</option><option value="med">med – y khoa</option><option value="biz">biz – kinh doanh</option></select>
+  <label class="f" for="ghIn">Tên người dùng muốn kiểm tra</label><input type="text" id="ghIn" data-bind="gh" value="${esc(S.gh)}" placeholder="ví dụ: tranminhkhoa" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <div id="nameRes"></div></div>
+  <div class="card"><h3>✨ Gợi ý từ họ tên của bạn</h3><div id="sugg" class="sugg"><p class="small muted">Nhập họ và tên ở trên để xem gợi ý.</p></div>
+  <p class="tiny muted">Bấm "Xem trên GitHub": nếu GitHub báo không tìm thấy trang (404) thì tên đó <b>có thể còn trống</b>. Kết quả cuối cùng là khi bạn nhập tên lúc đăng ký.</p></div>`;
+}
+function renderName() {
+  const box = $('#nameRes'); if (!box) return;
+  const res = scoreName(S.gh, S.fullname);
+  box.innerHTML = res ? `<div class="score"><div class="big" style="background:${scoreColor(res.s)}">${res.s}</div><div><b>${res.s >= 85 ? 'Rất chuyên nghiệp 👍' : res.s >= 65 ? 'Dùng được, nên cải thiện' : 'Nên chọn tên khác'}</b><div class="small muted">Link ứng dụng sẽ là: <code>https://${esc(res.l)}.github.io/ten-kho/</code></div></div></div><ul class="res">${res.r.map(x => `<li class="${x[0]}">${x[0] === 'bad' ? '⛔' : x[0] === 'warn' ? '⚠️' : x[0] === 'ok' ? '✅' : 'ℹ️'} ${x[1]}</li>`).join('')}</ul>` : '';
+  const sg = $('#sugg'), field = ($('#fdIn') || {}).value || '';
+  const list = suggest(S.fullname, field);
+  if (sg) sg.innerHTML = list.length ? list.map(n => { const sc = scoreName(n, S.fullname); return `<div><code>${n}</code><span class="pill" style="background:${scoreColor(sc.s)}22;color:${scoreColor(sc.s)}">${sc.s} điểm</span><span style="margin-left:auto" class="row"><button class="btn sm ghost" data-act="usename" data-v="${n}">Chấm tên này</button><a class="btn sm line" href="https://github.com/${n}" target="_blank" rel="noopener">Xem trên GitHub ↗</a></span></div>`; }).join('') + `<div style="border:0;padding:4px 0" class="small">📧 Email gợi ý cùng tên: <code>${list[0]}@gmail.com</code>${list[1] ? ` hoặc <code>${list[1].replace('-', '.')}@gmail.com</code>` : ''}</div>` : '<p class="small muted">Nhập đủ họ và tên (ít nhất 2 chữ) để xem gợi ý.</p>';
+}
+
+function promptToolView() {
+  const v = S.pb || {};
+  const f = (id, label, ph, val, area) => `<label class="f" for="${id}">${label}</label>${area ? `<textarea id="${id}" data-pb="${id}" placeholder="${ph}">${esc(val || '')}</textarea>` : `<input type="text" id="${id}" data-pb="${id}" placeholder="${ph}" value="${esc(val || '')}">`}`;
+  return `<div class="card"><h1>✍️ Soạn câu lệnh làm ứng dụng</h1><p class="muted">Điền các ô, câu lệnh hoàn chỉnh hiện bên dưới. Ô nào chưa nghĩ ra cứ để trống – Claude sẽ hỏi lại bạn.</p>
+  ${f('pname', 'Tên ứng dụng', 'Sổ Chi Tiêu Sinh Viên', v.pname)}
+  ${f('pwho', 'Ai dùng?', 'Sinh viên ở trọ, dùng trên điện thoại', v.pwho != null ? v.pwho : S.who)}
+  ${f('pprob', 'Vấn đề cần giải quyết', 'Cuối tháng hay hết tiền mà không biết tiêu vào đâu', v.pprob != null ? v.pprob : S.idea)}
+  ${f('pfeat', 'Tính năng phiên bản đầu (mỗi dòng một tính năng, 3–5 cái)', 'Ghi khoản chi theo nhóm\nĐặt hạn mức tháng, cảnh báo khi vượt 80%\nBiểu đồ tròn theo nhóm', v.pfeat, 1)}
+  ${f('pstyle', 'Giao diện, phong cách', 'Tươi sáng, màu xanh lá nhạt, chữ to, thân thiện', v.pstyle)}
+  <label class="f" for="pdev">Dùng chủ yếu trên</label><select id="pdev" data-pb="pdev">${['Điện thoại', 'Máy tính', 'Cả điện thoại và máy tính'].map(o => `<option ${v.pdev === o ? 'selected' : ''}>${o}</option>`).join('')}</select>
+  ${f('pauthor', 'Tác giả (tên bạn) và cách liên hệ', 'Trần Minh Khoa – tranminhkhoa@gmail.com', v.pauthor)}
+  <label class="check" style="margin-top:12px"><input type="checkbox" data-pb="pcoffee" ${v.pcoffee ? 'checked' : ''}><span>Thêm mục "Mời tác giả một ly cà phê" (mình sẽ gửi ảnh mã QR ngân hàng)</span></label>
+  </div>
+  <div class="card"><h3>📜 Câu lệnh của bạn</h3><pre class="out" id="pOut"></pre><div class="row" id="pBtn"></div>
+  <div class="tip small">Sau khi dán vào Claude: trả lời các câu hỏi Claude đặt ra → đọc kế hoạch → nói "Đồng ý, hãy làm" → thử bản xem trước → tải <code>index.html</code> về máy.</div></div>`;
+}
+function buildPrompt() {
+  const v = S.pb || {}, g = k => (v[k] || '').trim();
+  const who = g('pwho') || S.who || '', prob = g('pprob') || S.idea || '';
+  const feats = g('pfeat').split('\n').map(x => x.trim()).filter(Boolean);
+  const txt = `Chào Claude! Mình muốn bạn giúp làm một ứng dụng web nhỏ. Mình chưa biết lập trình, hãy giải thích dễ hiểu.
+
+1. Tên ứng dụng: ${g('pname') || '[chưa đặt – hãy gợi ý giúp mình 3 tên]'}
+2. Người dùng: ${who || '[hãy hỏi mình]'}
+3. Vấn đề cần giải quyết: ${prob || '[hãy hỏi mình]'}
+4. Tính năng cho phiên bản đầu (chỉ những gì thật cần):
+${feats.length ? feats.map(x => '- ' + x).join('\n') : '- [hãy đề xuất 3–5 tính năng cốt lõi để mình chọn]'}
+5. Giao diện: ${g('pstyle') || 'đơn giản, dễ nhìn, thân thiện'}; dùng chủ yếu trên ${(v.pdev || 'Điện thoại').toLowerCase()}; toàn bộ bằng tiếng Việt.
+6. Dữ liệu: lưu ngay trên máy người dùng (localStorage), không cần máy chủ, không cần đăng nhập. Có nút xuất/nhập dữ liệu để sao lưu nếu phù hợp.
+7. Yêu cầu kỹ thuật:
+- Tất cả nằm trong MỘT tệp index.html (HTML, CSS, JavaScript chung một tệp) để mình tải lên GitHub Pages bằng cách kéo thả.
+- Không cần cài đặt gì thêm; chạy tốt trên điện thoại.
+- Có mục "Giới thiệu": tên ứng dụng, phiên bản 1.0.0, ngày phát hành, nhật ký thay đổi, lời cảm ơn người dùng, tác giả ${g('pauthor') || '[tên và liên hệ của mình]'}${v.pcoffee ? ', và mục "Mời tác giả một ly cà phê" có chỗ đặt ảnh mã QR ngân hàng (mình sẽ gửi ảnh)' : ''}.
+8. Cách làm việc: trước khi viết mã, hãy hỏi mình tối đa 5 câu để làm rõ những điều còn thiếu. Sau đó tóm tắt kế hoạch ngắn gọn, đợi mình đồng ý rồi mới làm. Làm xong cho mình xem trước và tệp index.html hoàn chỉnh để tải về.`;
+  const o = $('#pOut'); if (o) { o.textContent = txt; $('#pBtn').innerHTML = copyBtn(txt, '📋 Sao chép câu lệnh') + `<a class="btn sm line" href="https://claude.ai/new" target="_blank" rel="noopener">Mở Claude ↗</a>`; }
+}
+
+function fixView() {
+  return `<div class="card"><h1>🛟 Gỡ rối</h1><p class="muted">Gõ triệu chứng để lọc nhanh. Không thấy lỗi của bạn? Dùng quy trình 3 bước ở <a href="#chang-9">Chặng 9</a> và hỏi Claude.</p>${fixList(true)}</div>`;
+}
+
+function aboutView() {
+  return `<div class="card c"><img src="img/logo.svg" alt="" style="width:88px;height:88px;border-radius:22px"><h2 style="margin-top:.4em">${APP.name}</h2><div class="small muted">Phiên bản ${APP.version} · phát hành ${APP.date}<br>Chương trình tự học làm ứng dụng miễn phí, dành cho người Việt từ 18 tuổi</div></div>
+  <div class="card"><h3>🙏 Cảm ơn bạn đã sử dụng</h3><p class="small" style="margin:0">Chương trình được làm ra với mong muốn ai cũng có thể dùng trí tuệ và sự sáng tạo của mình để tạo ra công cụ phục vụ bản thân, gia đình và xã hội – miễn phí, không quảng cáo, không thu thập dữ liệu. Cảm ơn bạn đã tin tưởng và kiên trì đi đến đây. Hãy chia sẻ chương trình cho một người bạn cũng đang muốn bắt đầu nhé!</p></div>
+  <div class="card c"><h3>☕ Mời tác giả một ly cà phê</h3><p class="small muted">Nếu chương trình giúp ích cho bạn và bạn muốn tác giả có thêm động lực làm tiếp, bạn có thể ủng hộ tuỳ tâm qua mã VietQR. Ủng hộ là hoàn toàn tự nguyện – chương trình vẫn miễn phí đầy đủ.</p>
+  <img class="qr" src="${APP.bank.qr}" alt="Mã VietQR ủng hộ tác giả">
+  <div class="small" style="margin-top:6px"><b>${APP.bank.name}</b><br>${APP.bank.bank} · <b>${APP.bank.acc}</b></div>
+  <div class="row" style="justify-content:center;margin-top:8px">${copyBtn(APP.bank.acc, '📋 Chép số tài khoản')}</div>
+  <p class="tiny muted">Mở ứng dụng ngân hàng → Quét QR (hoặc chụp màn hình rồi chọn ảnh QR).</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><h3>🌏 Ủng hộ từ nước ngoài qua PayPal</h3><p class="small muted">Mở PayPal → Gửi tiền → nhập email: <b>${APP.paypal}</b></p><div class="row" style="justify-content:center"><a class="btn sm" style="background:#003087" href="https://www.paypal.com/myaccount/transfer/homepage/pay" target="_blank" rel="noopener">Mở PayPal ↗</a>${copyBtn(APP.paypal, '📋 Chép email PayPal')}</div></div>
+  <div class="card"><h3>🔗 Chia sẻ chương trình</h3><p class="small" style="word-break:break-all"><b>${APP.url}</b></p><div class="row"><button class="btn sm ghost" data-act="share">📤 Chia sẻ</button>${copyBtn(APP.url, '📋 Chép link')}<a class="btn sm line" href="${APP.repo}" target="_blank" rel="noopener">🐙 Trang GitHub</a></div></div>
+  <div class="card"><h3>✉️ Liên hệ, góp ý</h3><p class="small">Góp ý, báo lỗi, đề xuất nội dung xin gửi về: <b>${APP.email}</b></p><div class="row"><a class="btn sm ghost" href="mailto:${APP.email}?subject=${encodeURIComponent('Góp ý ' + APP.name + ' v' + APP.version)}">✉️ Gửi email</a>${copyBtn(APP.email, '📋 Chép email')}</div></div>
+  <div class="card"><h3>📝 Nhật ký thay đổi</h3>${CHANGELOG.map(c => `<p style="margin-bottom:.2em"><b>${c.v}</b> <span class="muted small">– ${c.d}</span></p><ul class="small">${c.items.map(x => `<li>${x}</li>`).join('')}</ul>`).join('')}</div>
+  <div class="card"><h3>📱 Cài lên điện thoại</h3><ul class="small"><li><b>iPhone:</b> mở link bằng Safari → nút Chia sẻ → <b>Thêm vào MH chính</b>.</li><li><b>Android:</b> mở bằng Chrome → menu ⋮ → <b>Cài đặt ứng dụng</b> / <b>Thêm vào màn hình chính</b>.</li><li>Sau khi cài, chương trình mở được cả khi không có mạng.</li></ul></div>
+  <div class="card"><h3>⚖️ Lưu ý</h3><ul class="small"><li>Chương trình là tài liệu tự học độc lập, <b>không liên kết</b> với Anthropic (Claude) hay GitHub. Tên sản phẩm thuộc về chủ sở hữu tương ứng.</li><li>Giao diện, gói dịch vụ và điều khoản của Claude, GitHub có thể thay đổi; khi màn hình khác hướng dẫn, hãy xem tài liệu chính thức hoặc hỏi Claude.</li><li>Claude yêu cầu người dùng từ 18 tuổi trở lên.</li><li>Tiến độ học chỉ lưu trên trình duyệt của bạn; xoá dữ liệu trình duyệt sẽ mất tiến độ.</li></ul>
+  <button class="btn sm line" data-act="reset">🗑️ Xoá tiến độ, học lại từ đầu</button></div>
+  <div class="card"><h3>©️ Bản quyền</h3><p class="small" style="margin:0">© 2026 ${APP.author}. Mã nguồn phát hành theo giấy phép MIT. Bạn được tự do dùng chương trình để tự học và dạy lại cho người khác; vui lòng ghi nguồn.</p></div>`;
+}
+
+function certView() {
+  const ok = S.done[CH.length - 1];
+  if (!ok) return `<div class="card c"><h1>🎓 Giấy chứng nhận</h1><p>Hoàn thành <a href="#chang-10">Chặng 10</a> (nhận góp ý 2 lần, sửa và tải bản mới) để mở giấy chứng nhận của bạn.</p><a class="btn" href="#chang-${nextIdx()}">Học tiếp</a></div>`;
+  return `<div class="card hero c"><div style="font-size:3rem">🎉</div><h1>Chúc mừng ${esc(S.name || 'bạn')}!</h1><p>Bạn đã bước đầu tự tay tạo ra một ứng dụng cho chính mình.</p></div>
+  <div class="card"><p>Hãy dừng lại một phút để nhìn lại: vài giờ trước, bạn có thể chưa có tài khoản GitHub, chưa từng ra lệnh cho AI làm một sản phẩm. Bây giờ bạn có <b>một ứng dụng chạy thật trên mạng</b>, <b>một hồ sơ năng lực</b> ai cũng mở xem được, và quan trọng hơn cả: <b>bạn biết cách biến một ý tưởng thành sản phẩm</b>.</p>
+  <p>Đây mới là ứng dụng đầu tiên. Ứng dụng thứ hai sẽ nhanh hơn, thứ ba sẽ đẹp hơn. Hãy giữ đà này: mỗi khi thấy một việc khó khăn, rắc rối – của bạn, của gia đình, của nơi bạn học và làm việc – hãy tự hỏi <i>"mình có thể làm một ứng dụng cho việc này không?"</i></p>
+  <p><b>Chúc bạn có đà mới để phát triển con đường của mình – mang trí tuệ và sáng tạo của mình phục vụ bản thân, gia đình và xã hội.</b> 🌱</p></div>
+  <div class="card c"><h3>📜 Giấy chứng nhận của bạn</h3><canvas id="cert" width="1600" height="1130"></canvas><div class="row" style="justify-content:center;margin-top:10px"><button class="btn" data-act="certdl">⬇️ Tải giấy chứng nhận (PNG)</button><a class="btn line" href="#chang-10">Sửa tên / link</a></div></div>
+  <div class="card"><h3>🚀 Bước tiếp theo</h3><ul><li>Gửi link ứng dụng cho gia đình, bạn bè dùng thử và ghi nhận góp ý vào TINH-NANG-CHO.md.</li><li>Cập nhật CV với mục Dự án cá nhân (mẫu ở Chặng 10).</li><li>Bắt đầu ứng dụng thứ hai – lần này tự đi, chỉ quay lại đây khi cần tra cứu.</li><li>Dạy lại cho một người khác: cách học nhanh nhất là chia sẻ.</li></ul><a class="btn amber" href="#gioi-thieu">☕ Mời tác giả một ly cà phê</a></div>`;
+}
+function drawCert() {
+  const cv = $('#cert'); if (!cv) return; const x = cv.getContext('2d'), W = cv.width, H = cv.height;
+  const F = '"Be Vietnam Pro", system-ui, sans-serif';
+  x.fillStyle = '#fffdf7'; x.fillRect(0, 0, W, H);
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#3b3fd8'); g.addColorStop(1, '#7a4dff');
+  x.strokeStyle = g; x.lineWidth = 28; x.strokeRect(30, 30, W - 60, H - 60);
+  x.strokeStyle = '#f5a524'; x.lineWidth = 4; x.strokeRect(68, 68, W - 136, H - 136);
+  x.textAlign = 'center'; x.fillStyle = '#3b3fd8';
+  x.font = `800 74px ${F}`; x.fillText('GIẤY CHỨNG NHẬN', W / 2, 220);
+  x.fillStyle = '#5d6577'; x.font = `500 32px ${F}`; x.fillText('Hoàn thành chương trình', W / 2, 290);
+  x.fillStyle = '#1c2233'; x.font = `700 40px ${F}`; x.fillText('Học làm ứng dụng cùng Claude & GitHub', W / 2, 345);
+  x.fillStyle = '#5d6577'; x.font = `500 30px ${F}`; x.fillText('trao cho', W / 2, 430);
+  let size = 92; const nm = S.name || 'Học viên'; x.font = `800 ${size}px ${F}`; while (x.measureText(nm).width > W - 300 && size > 40) { size -= 4; x.font = `800 ${size}px ${F}`; }
+  x.fillStyle = '#1c2233'; x.fillText(nm, W / 2, 540);
+  x.strokeStyle = '#f5a524'; x.lineWidth = 3; x.beginPath(); x.moveTo(W / 2 - 360, 572); x.lineTo(W / 2 + 360, 572); x.stroke();
+  x.fillStyle = '#5d6577'; x.font = `500 30px ${F}`; x.fillText('đã tự tay làm, kiểm thử và xuất bản ứng dụng', W / 2, 640);
+  let u = S.appUrl || ''; x.fillStyle = '#3b3fd8'; size = 34; x.font = `700 ${size}px ${F}`; while (x.measureText(u).width > W - 300 && size > 18) { size -= 2; x.font = `700 ${size}px ${F}`; } x.fillText(u, W / 2, 695);
+  x.fillStyle = '#1c2233'; x.font = `italic 500 28px ${F}`; x.fillText('Mang trí tuệ và sáng tạo phục vụ bản thân, gia đình và xã hội', W / 2, 790);
+  const d = new Date(), ds = `Ngày ${d.getDate()} tháng ${d.getMonth() + 1} năm ${d.getFullYear()}`;
+  x.font = `500 26px ${F}`; x.fillStyle = '#5d6577';
+  x.textAlign = 'left'; x.fillText(ds, 150, 960);
+  x.textAlign = 'right'; x.fillText('Tác giả chương trình', W - 150, 920); x.fillStyle = '#1c2233'; x.font = `700 32px ${F}`; x.fillText(APP.author, W - 150, 965);
+  const img = new Image(); img.onload = () => x.drawImage(img, W / 2 - 60, 880, 120, 120); img.src = 'img/logo.svg';
+}
+
+/* ========================= ĐIỀU HƯỚNG ========================= */
+function route() {
+  const h = (location.hash || '#trang-chu').slice(1);
+  let html, nav = 'trang-chu', after = null;
+  const m = h.match(/^chang-(\d+)$/);
+  if (m && CH[+m[1]]) { const i = +m[1]; html = chapterView(i); after = CH[i].after; }
+  else if (h === 'cong-cu') { html = toolsView(); nav = 'cong-cu'; }
+  else if (h === 'cong-cu-ten') { html = nameToolView(); nav = 'cong-cu'; after = renderName; }
+  else if (h === 'cong-cu-lenh') { html = promptToolView(); nav = 'cong-cu'; after = buildPrompt; }
+  else if (h === 'go-roi') { html = fixView(); nav = 'go-roi'; }
+  else if (h === 'gioi-thieu') { html = aboutView(); nav = 'gioi-thieu'; }
+  else if (h === 'chung-nhan') { html = certView(); after = () => { if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawCert); else drawCert(); }; }
+  else html = homeView();
+  $('#view').innerHTML = html;
+  document.querySelectorAll('nav.bot a').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
+  if (after) after();
+  updRing();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+
+/* ========================= SỰ KIỆN ========================= */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act, i = +b.dataset.i;
+  if (a === 'copy') copyText(CLIP[b.dataset.id]);
+  else if (a === 'dl') download(b.dataset.name, CLIP[b.dataset.id]);
+  else if (a === 'idea') { S.idea = b.dataset.v; save(); const el = $('#ideaIn'); if (el) el.value = S.idea; toast('Ý tưởng hay! Bạn có thể sửa lại cho đúng ý mình'); }
+  else if (a === 'quiz') { S.quiz[i] = S.quiz[i] || {}; S.quiz[i][+b.dataset.k] = +b.dataset.m; save(); const y = window.scrollY; route(); window.scrollTo(0, y); }
+  else if (a === 'skip') { S.done[i] = true; save(); toast('Tuyệt, bạn đã có sẵn! Sang chặng tiếp nào 👉'); location.hash = 'chang-' + (i + 1); }
+  else if (a === 'done') { if (S.done[i]) return; S.done[i] = true; save(); toast(CHEERS[i] || 'Xuất sắc! 🎉', 3200); location.hash = i === CH.length - 1 ? 'chung-nhan' : 'chang-' + (i + 1); }
+  else if (a === 'usename') { S.gh = b.dataset.v; save(); const el = $('#ghIn'); if (el) el.value = S.gh; renderName(); el && el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  else if (a === 'certdl') { const cv = $('#cert'); try { const l = document.createElement('a'); l.download = 'chung-nhan-' + strip(S.name || 'hoc-vien').toLowerCase().replace(/\s+/g, '-') + '.png'; l.href = cv.toDataURL('image/png'); document.body.appendChild(l); l.click(); l.remove(); } catch (er) { toast('Không tải được ở đây – bạn chụp màn hình giấy chứng nhận nhé'); } }
+  else if (a === 'share') { if (navigator.share) navigator.share({ title: APP.name, url: APP.url }).catch(() => {}); else copyText(APP.url); }
+  else if (a === 'reset') { const btn = b; if (btn.dataset.sure) { try { localStorage.removeItem(KEY); } catch (er) {} S = { done: {}, checks: {}, quiz: {}, idea: '', who: '', name: '', fullname: '', gh: '', appUrl: '', repoUrl: '', fix1: '' }; toast('Đã xoá tiến độ'); location.hash = 'trang-chu'; route(); } else { btn.dataset.sure = 1; btn.textContent = '⚠️ Bấm lần nữa để xác nhận xoá'; } }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.act === 'check') { const i = +t.dataset.i, j = +t.dataset.j; S.checks[i] = S.checks[i] || {}; S.checks[i][j] = t.checked; save(); t.closest('.check').classList.toggle('on', t.checked); const btn = document.querySelector('[data-act="done"]'); if (btn && !S.done[i]) { const ok = allChecked(i); btn.disabled = !ok; btn.textContent = ok ? '🏁 Hoàn thành chặng ' + i : 'Tick đủ các việc cần làm để hoàn thành chặng'; } }
+  if (t.id === 'fdIn') renderName();
+  if (t.dataset.pb) { S.pb = S.pb || {}; S.pb[t.dataset.pb] = t.type === 'checkbox' ? t.checked : t.value; save(); buildPrompt(); }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.bind) { S[t.dataset.bind] = t.value; save(); if (['gh', 'fullname'].includes(t.dataset.bind)) renderName(); if (['appUrl', 'repoUrl', 'fix1'].includes(t.dataset.bind)) renderReview(); }
+  if (t.dataset.pb && t.type !== 'checkbox') { S.pb = S.pb || {}; S.pb[t.dataset.pb] = t.value; save(); buildPrompt(); }
+  if (t.id === 'fixQ') { const q = strip(t.value.toLowerCase()).trim(); document.querySelectorAll('#fixWrap details').forEach(d => { const show = !q || q.split(/\s+/).every(w => d.dataset.s.includes(w)); d.classList.toggle('hide', !show); if (q && show) d.open = true; }); }
+});
+
+const CHEERS = [
+  'Khởi đầu tuyệt vời! Bạn đã có ý tưởng – thứ quan trọng nhất 🔥',
+  'Claude đã sẵn sàng làm việc cùng bạn 🤖',
+  'Tên đẹp rồi! Đó là biển hiệu của bạn 🏷️',
+  'Bạn đã có "tủ hồ sơ" GitHub – an toàn và chuyên nghiệp 🐙',
+  'Tiếng Anh không còn là rào cản nữa 🇻🇳',
+  'Ứng dụng đầu tiên đã ra đời! Thật đáng tự hào 🧠',
+  'Bạn đang làm việc như một người làm sản phẩm thực thụ 🔍',
+  'Dự án của bạn giờ đã có "trí nhớ" 📒',
+  'ỨNG DỤNG CỦA BẠN ĐÃ LÊN MẠNG! 🚀🚀🚀',
+  'Bình tĩnh trước lỗi – kỹ năng của người chuyên nghiệp 🛟',
+  'CHÚC MỪNG! Bạn đã hoàn thành chương trình 🎓'
+];
+
+/* ========================= KHỞI ĐỘNG ========================= */
+route();
+if ('serviceWorker' in navigator && location.protocol === 'https:' && /github\.io$/.test(location.hostname)) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Nhật ký thay đổi
+
+## 1.0.0 – 23/11/2026
+- Phát hành lần đầu: 11 chặng từ khởi động cảm hứng đến nhận chứng nhận.
+- Công cụ chấm điểm tên tài khoản và gợi ý tên chuyên nghiệp từ họ tên.
+- Công cụ soạn câu lệnh làm ứng dụng cho Claude.
+- Mẫu tài liệu README, CHANGELOG, BAN-GIAO, TINH-NANG-CHO.
+- Bảng gỡ rối có tìm kiếm, bảng từ vựng Anh – Việt.
+- Câu lệnh nhờ Claude chấm bài 2 lần, mẫu ghi CV, giấy chứng nhận PNG.
+- Giới thiệu: phiên bản, cảm ơn, mời cà phê (VietQR BIDV, PayPal).
+- Cài lên điện thoại (PWA), chạy khi không có mạng.

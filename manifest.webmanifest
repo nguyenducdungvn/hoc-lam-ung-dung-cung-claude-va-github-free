@@ -1,0 +1,16 @@
+{
+  "name": "Học làm ứng dụng cùng Claude & GitHub",
+  "short_name": "Học làm App",
+  "description": "Chương trình tự học làm ứng dụng miễn phí cùng Claude và GitHub",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#3b3fd8",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
