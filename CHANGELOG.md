@@ -10,5 +10,5 @@
 - Mẫu tài liệu README, CHANGELOG, BAN-GIAO, TINH-NANG-CHO.
 - Bảng gỡ rối có tìm kiếm, bảng từ vựng Anh – Việt.
 - Câu lệnh nhờ Claude chấm bài 2 lần, mẫu ghi CV, giấy chứng nhận PNG.
-- Giới thiệu: phiên bản, cảm ơn, mời cà phê (VietQR BIDV, PayPal).
+- Giới thiệu: phiên bản, cảm ơn, mời cà phê (VietQR SHB, PayPal).
 - Cài lên điện thoại (PWA), chạy khi không có mạng.
