@@ -130,7 +130,6 @@ nav.bot a.on{color:var(--brand);background:var(--brandSoft)}
 .chead{display:flex;gap:12px;align-items:flex-start}
 .chead .bigic{font-size:2.3rem;line-height:1}
 .navbtns{display:flex;gap:8px;justify-content:space-between;margin-top:12px}
-.qr{width:min(250px,75%);border-radius:14px;border:1px solid var(--line);background:#fff;padding:6px}
 .c{text-align:center}
 canvas{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
 .search{position:sticky;top:64px;z-index:5}
@@ -167,16 +166,15 @@ canvas{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line
    ========================================================= */
 const APP = {
   name: 'Học làm ứng dụng cùng Claude & GitHub',
-  version: '1.0.1',
-  date: '23/11/2026',
+  version: '1.0.3',
+  date: '22/12/2026',
   author: 'Nguyễn Đức Dũng',
   email: 'nddzungx@gmail.com',
   url: 'https://nguyenducdungvn.github.io/hoc-lam-ung-dung-cung-claude-va-github-free/',
   repo: 'https://github.com/nguyenducdungvn/hoc-lam-ung-dung-cung-claude-va-github-free',
-  bank: { name: 'NGUYEN DUC DUNG', bank: 'SHB', acc: '0983041223', qr: 'img/qr.jpg' },
-  paypal: 'ndd.phateco@gmail.com'
 };
 const CHANGELOG = [
+  { v: '1.0.3', d: '22/12/2026', items: ['Thay phần mời cà phê bằng lời mời chia sẻ cho một người bạn quan tâm.'] },
   { v: '1.0.1', d: '23/11/2026', items: ['Đổi biểu tượng mục Gỡ rối để hiển thị được trên máy Windows đời cũ.'] },
   { v: '1.0.0', d: '23/11/2026', items: [
     'Phát hành lần đầu: 11 chặng từ khởi động cảm hứng đến nhận chứng nhận.',
@@ -742,7 +740,7 @@ function homeView() {
 <section class="card hero">
   <h1>${n === 0 ? 'Làm ứng dụng đầu tiên của bạn – miễn phí, từ con số 0' : all ? 'Bạn đã hoàn thành chương trình! 🎉' : 'Chào mừng bạn quay lại! 👋'}</h1>
   <p>${n === 0 ? 'Không cần biết lập trình. Bạn mang ý tưởng, Claude viết mã cùng bạn, GitHub đưa ứng dụng lên mạng – và hồ sơ năng lực của bạn có thêm một sản phẩm thật.' : all ? 'Giấy chứng nhận của bạn luôn ở đây. Ứng dụng tiếp theo sẽ là gì?' : `Bạn đã đi được ${n}/${CH.length} chặng. Tiếp tục nào – từng bước nhỏ là đủ.`}</p>
-  <div class="row">${all ? `<a class="btn white" href="#chung-nhan">🎓 Xem chứng nhận</a>` : `<a class="btn white" href="#chang-${nx}">${n === 0 ? '🚀 Bắt đầu ngay' : '▶️ Học tiếp: Chặng ' + nx}</a>`}<a class="btn amber" href="#gioi-thieu">☕ Giới thiệu</a></div>
+  <div class="row">${all ? `<a class="btn white" href="#chung-nhan">🎓 Xem chứng nhận</a>` : `<a class="btn white" href="#chang-${nx}">${n === 0 ? '🚀 Bắt đầu ngay' : '▶️ Học tiếp: Chặng ' + nx}</a>`}<a class="btn amber" href="#gioi-thieu">ℹ️ Giới thiệu</a></div>
 </section>
 ${S.idea ? `<div class="card"><span class="pill amber">Ý tưởng của bạn</span><h3 style="margin:.4em 0 0">💡 ${esc(S.idea)}</h3>${S.who ? `<div class="small muted">Dành cho: ${esc(S.who)}</div>` : ''}</div>` : ''}
 <h2>🗺️ Lộ trình 11 chặng</h2>
@@ -889,7 +887,7 @@ function promptToolView() {
   ${f('pstyle', 'Giao diện, phong cách', 'Tươi sáng, màu xanh lá nhạt, chữ to, thân thiện', v.pstyle)}
   <label class="f" for="pdev">Dùng chủ yếu trên</label><select id="pdev" data-pb="pdev">${['Điện thoại', 'Máy tính', 'Cả điện thoại và máy tính'].map(o => `<option ${v.pdev === o ? 'selected' : ''}>${o}</option>`).join('')}</select>
   ${f('pauthor', 'Tác giả (tên bạn) và cách liên hệ', 'Trần Minh Khoa – tranminhkhoa@gmail.com', v.pauthor)}
-  <label class="check" style="margin-top:12px"><input type="checkbox" data-pb="pcoffee" ${v.pcoffee ? 'checked' : ''}><span>Thêm mục "Mời tác giả một ly cà phê" (mình sẽ gửi ảnh mã QR ngân hàng)</span></label>
+  <label class="check" style="margin-top:12px"><input type="checkbox" data-pb="pshare" ${v.pshare ? 'checked' : ''}><span>Thêm mục "Chia sẻ cho một người bạn quan tâm" (nút chia sẻ và chép liên kết)</span></label>
   </div>
   <div class="card"><h3>📜 Câu lệnh của bạn</h3><pre class="out" id="pOut"></pre><div class="row" id="pBtn"></div>
   <div class="tip small">Sau khi dán vào Claude: trả lời các câu hỏi Claude đặt ra → đọc kế hoạch → nói "Đồng ý, hãy làm" → thử bản xem trước → tải <code>index.html</code> về máy.</div></div>`;
@@ -910,7 +908,7 @@ ${feats.length ? feats.map(x => '- ' + x).join('\n') : '- [hãy đề xuất 3�
 7. Yêu cầu kỹ thuật:
 - Tất cả nằm trong MỘT tệp index.html (HTML, CSS, JavaScript chung một tệp) để mình tải lên GitHub Pages bằng cách kéo thả.
 - Không cần cài đặt gì thêm; chạy tốt trên điện thoại.
-- Có mục "Giới thiệu": tên ứng dụng, phiên bản 1.0.0, ngày phát hành, nhật ký thay đổi, lời cảm ơn người dùng, tác giả ${g('pauthor') || '[tên và liên hệ của mình]'}${v.pcoffee ? ', và mục "Mời tác giả một ly cà phê" có chỗ đặt ảnh mã QR ngân hàng (mình sẽ gửi ảnh)' : ''}.
+- Có mục "Giới thiệu": tên ứng dụng, phiên bản 1.0.0, ngày phát hành, nhật ký thay đổi, lời cảm ơn người dùng, tác giả ${g('pauthor') || '[tên và liên hệ của mình]'}${v.pshare ? ', và mục "Chia sẻ cho một người bạn quan tâm" có nút chia sẻ và nút chép liên kết của ứng dụng' : ''}.
 8. Cách làm việc: trước khi viết mã, hãy hỏi mình tối đa 5 câu để làm rõ những điều còn thiếu. Sau đó tóm tắt kế hoạch ngắn gọn, đợi mình đồng ý rồi mới làm. Làm xong cho mình xem trước và tệp index.html hoàn chỉnh để tải về.`;
   const o = $('#pOut'); if (o) { o.textContent = txt; $('#pBtn').innerHTML = copyBtn(txt, '📋 Sao chép câu lệnh') + `<a class="btn sm line" href="https://claude.ai/new" target="_blank" rel="noopener">Mở Claude ↗</a>`; }
 }
@@ -922,13 +920,7 @@ function fixView() {
 function aboutView() {
   return `<div class="card c"><img src="img/logo.svg" alt="" style="width:88px;height:88px;border-radius:22px"><h2 style="margin-top:.4em">${APP.name}</h2><div class="small muted">Phiên bản ${APP.version} · phát hành ${APP.date}<br>Chương trình tự học làm ứng dụng miễn phí, dành cho người Việt từ 18 tuổi</div></div>
   <div class="card"><h3>🙏 Cảm ơn bạn đã sử dụng</h3><p class="small" style="margin:0">Chương trình được làm ra với mong muốn ai cũng có thể dùng trí tuệ và sự sáng tạo của mình để tạo ra công cụ phục vụ bản thân, gia đình và xã hội – miễn phí, không quảng cáo, không thu thập dữ liệu. Cảm ơn bạn đã tin tưởng và kiên trì đi đến đây. Hãy chia sẻ chương trình cho một người bạn cũng đang muốn bắt đầu nhé!</p></div>
-  <div class="card c"><h3>☕ Mời tác giả một ly cà phê</h3><p class="small muted">Nếu chương trình giúp ích cho bạn và bạn muốn tác giả có thêm động lực làm tiếp, bạn có thể ủng hộ tuỳ tâm qua mã VietQR. Ủng hộ là hoàn toàn tự nguyện – chương trình vẫn miễn phí đầy đủ.</p>
-  <img class="qr" src="${APP.bank.qr}" alt="Mã VietQR ủng hộ tác giả">
-  <div class="small" style="margin-top:6px"><b>${APP.bank.name}</b><br>${APP.bank.bank} · <b>${APP.bank.acc}</b></div>
-  <div class="row" style="justify-content:center;margin-top:8px">${copyBtn(APP.bank.acc, '📋 Chép số tài khoản')}</div>
-  <p class="tiny muted">Mở ứng dụng ngân hàng → Quét QR (hoặc chụp màn hình rồi chọn ảnh QR).</p>
-  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><h3>🌏 Ủng hộ từ nước ngoài qua PayPal</h3><p class="small muted">Mở PayPal → Gửi tiền → nhập email: <b>${APP.paypal}</b></p><div class="row" style="justify-content:center"><a class="btn sm" style="background:#003087" href="https://www.paypal.com/myaccount/transfer/homepage/pay" target="_blank" rel="noopener">Mở PayPal ↗</a>${copyBtn(APP.paypal, '📋 Chép email PayPal')}</div></div>
-  <div class="card"><h3>🔗 Chia sẻ chương trình</h3><p class="small" style="word-break:break-all"><b>${APP.url}</b></p><div class="row"><button class="btn sm ghost" data-act="share">📤 Chia sẻ</button>${copyBtn(APP.url, '📋 Chép link')}<a class="btn sm line" href="${APP.repo}" target="_blank" rel="noopener">🐙 Trang GitHub</a></div></div>
+  <div class="card"><h3>🔗 Chia sẻ cho một người bạn quan tâm</h3><p class="small">Chương trình miễn phí. Nếu thấy hữu ích, hãy gửi cho một người bạn cũng đang muốn tự làm ứng dụng.</p><p class="small" style="word-break:break-all"><b>${APP.url}</b></p><div class="row"><button class="btn sm ghost" data-act="share">📤 Chia sẻ</button>${copyBtn(APP.url, '📋 Chép link')}<a class="btn sm line" href="${APP.repo}" target="_blank" rel="noopener">🐙 Trang GitHub</a></div></div>
   <div class="card"><h3>✉️ Liên hệ, góp ý</h3><p class="small">Góp ý, báo lỗi, đề xuất nội dung xin gửi về: <b>${APP.email}</b></p><div class="row"><a class="btn sm ghost" href="mailto:${APP.email}?subject=${encodeURIComponent('Góp ý ' + APP.name + ' v' + APP.version)}">✉️ Gửi email</a>${copyBtn(APP.email, '📋 Chép email')}</div></div>
   <div class="card"><h3>📝 Nhật ký thay đổi</h3>${CHANGELOG.map(c => `<p style="margin-bottom:.2em"><b>${c.v}</b> <span class="muted small">– ${c.d}</span></p><ul class="small">${c.items.map(x => `<li>${x}</li>`).join('')}</ul>`).join('')}</div>
   <div class="card"><h3>📱 Cài lên điện thoại</h3><ul class="small"><li><b>iPhone:</b> mở link bằng Safari → nút Chia sẻ → <b>Thêm vào MH chính</b>.</li><li><b>Android:</b> mở bằng Chrome → menu ⋮ → <b>Cài đặt ứng dụng</b> / <b>Thêm vào màn hình chính</b>.</li><li>Sau khi cài, chương trình mở được cả khi không có mạng.</li></ul></div>
@@ -945,7 +937,7 @@ function certView() {
   <p>Đây mới là ứng dụng đầu tiên. Ứng dụng thứ hai sẽ nhanh hơn, thứ ba sẽ đẹp hơn. Hãy giữ đà này: mỗi khi thấy một việc khó khăn, rắc rối – của bạn, của gia đình, của nơi bạn học và làm việc – hãy tự hỏi <i>"mình có thể làm một ứng dụng cho việc này không?"</i></p>
   <p><b>Chúc bạn có đà mới để phát triển con đường của mình – mang trí tuệ và sáng tạo của mình phục vụ bản thân, gia đình và xã hội.</b> 🌱</p></div>
   <div class="card c"><h3>📜 Giấy chứng nhận của bạn</h3><canvas id="cert" width="1600" height="1130"></canvas><div class="row" style="justify-content:center;margin-top:10px"><button class="btn" data-act="certdl">⬇️ Tải giấy chứng nhận (PNG)</button><a class="btn line" href="#chang-10">Sửa tên / link</a></div></div>
-  <div class="card"><h3>🚀 Bước tiếp theo</h3><ul><li>Gửi link ứng dụng cho gia đình, bạn bè dùng thử và ghi nhận góp ý vào TINH-NANG-CHO.md.</li><li>Cập nhật CV với mục Dự án cá nhân (mẫu ở Chặng 10).</li><li>Bắt đầu ứng dụng thứ hai – lần này tự đi, chỉ quay lại đây khi cần tra cứu.</li><li>Dạy lại cho một người khác: cách học nhanh nhất là chia sẻ.</li></ul><a class="btn amber" href="#gioi-thieu">☕ Mời tác giả một ly cà phê</a></div>`;
+  <div class="card"><h3>🚀 Bước tiếp theo</h3><ul><li>Gửi link ứng dụng cho gia đình, bạn bè dùng thử và ghi nhận góp ý vào TINH-NANG-CHO.md.</li><li>Cập nhật CV với mục Dự án cá nhân (mẫu ở Chặng 10).</li><li>Bắt đầu ứng dụng thứ hai – lần này tự đi, chỉ quay lại đây khi cần tra cứu.</li><li>Dạy lại cho một người khác: cách học nhanh nhất là chia sẻ.</li></ul><a class="btn amber" href="#gioi-thieu">🔗 Chia sẻ cho một người bạn quan tâm</a></div>`;
 }
 function drawCert() {
   const cv = $('#cert'); if (!cv) return; const x = cv.getContext('2d'), W = cv.width, H = cv.height;

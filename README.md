@@ -23,12 +23,12 @@ Mở link trên điện thoại → iPhone: Safari → Chia sẻ → *Thêm vào
 | 9 | Xử lý vướng mắc thường gặp |
 | 10 | Nộp bài cho Claude góp ý 2 lần, ghi vào CV, nhận giấy chứng nhận |
 
-Mỗi chặng có danh sách việc cần làm, câu hỏi kiểm tra nhanh; tiến độ lưu ngay trên trình duyệt. Có mục **Giới thiệu**: phiên bản, nhật ký thay đổi, lời cảm ơn và mời tác giả một ly cà phê.
+Mỗi chặng có danh sách việc cần làm, câu hỏi kiểm tra nhanh; tiến độ lưu ngay trên trình duyệt. Có mục **Giới thiệu**: phiên bản, nhật ký thay đổi, lời cảm ơn và lời mời chia sẻ cho một người bạn quan tâm.
 
 ## Cấu trúc
 - `index.html` – toàn bộ nội dung và mã (phần `APP` và `CHANGELOG` ở đầu thẻ `<script>` là chỗ sửa thông tin).
 - `sw.js`, `manifest.webmanifest`, `icons/` – cài lên điện thoại, chạy khi không có mạng.
-- `img/logo.svg`, `img/qr.jpg` – logo và mã VietQR mời cà phê.
+- `img/logo.svg` – logo.
 - `docs/` – tài liệu bàn giao, hướng dẫn cập nhật, tính năng chờ làm.
 
 ## Phiên bản
