@@ -11,4 +11,4 @@ Cập nhật: 23/11/2026, sau phiên bản 1.0.0. Mỗi phiên bản mới thêm
 6. Xuất / nhập tiến độ học để chuyển máy.
 
 ## Đã làm
-- (1.0.0) 11 chặng, công cụ chấm tên, soạn câu lệnh, gỡ rối, chứng nhận, Giới thiệu + mời cà phê.
+- (1.0.0) 11 chặng, công cụ chấm tên, soạn câu lệnh, gỡ rối, chứng nhận, Giới thiệu + chia sẻ.

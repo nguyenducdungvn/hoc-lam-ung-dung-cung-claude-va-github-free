@@ -1,8 +1,8 @@
 /* Bộ nhớ đệm để chạy khi không có mạng.
    Mỗi lần phát hành phiên bản mới: đổi số VERSION bên dưới cho khớp. */
-const VERSION = '1.0.2';
+const VERSION = '1.0.3';
 const CACHE = 'hoc-lam-app-' + VERSION;
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'img/logo.svg', 'img/qr.jpg',
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'img/logo.svg',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

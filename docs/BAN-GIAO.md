@@ -16,7 +16,7 @@ Tài liệu này để chủ dự án, hoặc Claude ở một cuộc trò chuy�
   - ví dụ minh hoạ là các ứng dụng thật của tác giả; ứng dụng an toàn bức xạ PHATECO chỉ mô tả, không để link vì dùng nội bộ;
   - ví dụ đặt tên dùng hai tài khoản thật của tác giả `nguyenducdungvn` và `nddzungx`;
   - Claude và GitHub chưa có giao diện tiếng Việt (kiểm tra 11/2026) → dạy dùng dịch trang của trình duyệt + bảng từ vựng;
-  - mời cà phê giống các app khác: VietQR SHB 0983041223 NGUYEN DUC DUNG (`img/qr.jpg`), PayPal ndd.phateco@gmail.com.
+  - lời mời chia sẻ cho một người bạn quan tâm giống các app khác (từ 22/12/2026 không mời cà phê, không để số tài khoản).
 
 ## 2. Địa chỉ
 | Thành phần | Địa chỉ |
